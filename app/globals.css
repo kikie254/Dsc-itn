@@ -210,10 +210,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .header-inner { width: calc(100% - 40px); height: 70px; }
   .desktop-nav, .header-cta { display: none; }
   .mobile-menu { position: relative; display: block; }
-  .mobile-menu summary { display: flex; flex-direction: column; gap: 5px; width: 39px; height: 39px; align-items: center; justify-content: center; list-style: none; border: 1px solid var(--line); cursor: pointer; }
-  .mobile-menu summary::-webkit-details-marker { display: none; }
-  .mobile-menu summary span { width: 15px; height: 1px; background: var(--forest); }
+  .mobile-menu > button { display: flex; flex-direction: column; gap: 5px; width: 39px; height: 39px; align-items: center; justify-content: center; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+  .mobile-menu > button span { width: 15px; height: 1px; background: var(--forest); }
   .mobile-menu nav { position: absolute; top: 48px; right: 0; display: grid; gap: 0; min-width: 190px; padding: 8px 16px; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 12px 30px rgba(25,55,45,.12); }
+  .mobile-menu nav.closed { display: none; }
+  .mobile-menu nav.open { display: grid; }
   .mobile-menu nav a { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--forest); font-size: 11px; }
   .mobile-menu nav a:last-child { border-bottom: 0; }
   .hero-inner { grid-template-columns: 1fr; min-height: auto; gap: 35px; padding-top: 58px; padding-bottom: 44px; }
