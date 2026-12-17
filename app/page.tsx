@@ -32,9 +32,9 @@ const categories = [
 ];
 
 const essentials = [
-  ["Getting here", "Plan the journey to Iten and understand local transport.", "/guides/getting-here"],
-  ["Your first few days", "A practical starting point for settling into town.", "/guides/first-days"],
-  ["Training at altitude", "Useful context for preparing for a training stay.", "/guides/training-in-iten"]
+  ["Getting here", "Plan the journey to Iten and understand local transport.", "/guides#getting-here"],
+  ["Your first few days", "A practical starting point for settling into town.", "/guides#first-days"],
+  ["Training at altitude", "Useful context for preparing for a training stay.", "/guides#training-in-iten"]
 ];
 
 function ArrowUpRight() {
@@ -114,7 +114,7 @@ export default function HomePage() {
                   <div className="landscape-ridge ridge-mid"></div>
                   <div className="landscape-ridge ridge-front"></div>
                   <div className="landscape-road"></div>
-                  <div className="landscape-caption"><span>KENYA</span><span>00° 40′ N · 35° 31′ E</span></div>
+                  <div className="landscape-caption"><span>KENYA</span><span>ITEN · ELGEYO-MARAKWET</span></div>
                 </div>
               </div>
               <div className="visual-note">
