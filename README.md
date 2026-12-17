@@ -1,6 +1,13 @@
 # Discover Iten
 
-Discover Iten is a visitor-first local discovery platform for Iten, Kenya. It is being built to help international athletes, visitors and residents find accommodation, training options, food, essential services and local experiences.
+Discover Iten is a visitor-first local discovery platform for Iten, Kenya. It is intended to help international athletes, visitors and residents find accommodation, training options, food, essential services and local experiences.
+
+## Product principles
+
+- Publish real businesses only; no fabricated names, locations, hours, prices, ratings or testimonials.
+- A profile must be reviewed and marked verified before it is visible publicly.
+- Make it clear when information may have changed and encourage visitors to confirm time-sensitive details.
+- Do not accept personal information until the relevant form, consent, privacy notice and retention process are ready.
 
 ## Brand direction
 
@@ -10,15 +17,14 @@ Discover Iten is a visitor-first local discovery platform for Iten, Kenya. It is
 - **Background:** Warm ivory `#F7F5EF`
 - **Accent:** Warm ochre `#C49B63`
 - **Typography:** DM Serif Display and Manrope
-- **Design approach:** Editorial layouts, restrained borders, real local information, minimal decoration and mobile-first usability.
+- **Design:** Editorial layouts, restrained borders, authentic local information and mobile-first usability.
 
 ## Stack
 
-- Next.js App Router
-- React and TypeScript
-- Hand-authored CSS design system
-- Supabase Postgres for the directory data (migration included)
-- GitHub Actions for lint, typecheck and production-build checks
+- Next.js App Router, React and TypeScript
+- Bespoke CSS design system
+- Supabase Postgres planned/used for public directory data
+- Public directory reads use the Supabase REST API and the anon key; Row Level Security is mandatory
 
 ## Run locally
 
@@ -30,34 +36,41 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-Without Supabase environment variables, the site remains viewable and shows an honest disconnected/empty directory state. To show published listings:
+## Environment
 
-1. Create a Supabase project.
-2. Apply `supabase/migrations/202612170001_initial_directory.sql` in the Supabase SQL editor or with the Supabase CLI.
-3. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local`.
-4. Add real business profiles in the Supabase dashboard and set `status = 'published'` only after checking the details.
+Set these values in `.env.local` for local development and in the hosting environment for Preview and Production:
 
-The anon key is intended for browser-facing use; the migration enables Row Level Security and does not grant public write access to listings or read access to business submissions. Never put a Supabase service-role key in a `NEXT_PUBLIC_*` variable or commit secrets.
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `NEXT_PUBLIC_SITE_URL` (the canonical deployed URL)
+
+The anon key is intended for public use only when Row Level Security is correctly configured. Never put a Supabase service-role key in a `NEXT_PUBLIC_*` variable or commit any secret to Git.
 
 ## Current implementation
 
-- Responsive homepage, visitor guides and business information page
-- Category browsing and directory search
-- Supabase-backed display of published business profiles
-- Business cards with optional website, phone and WhatsApp links
-- PostgreSQL schema for categories, listings and private business submissions
-- RLS policies: public category read, published listing read, no public listing writes
-- SEO metadata, sitemap and favicon
-- GitHub Actions quality workflow
+- Responsive homepage and visitor guide pages
+- Category discovery and query search
+- Supabase-backed public listing reads with a graceful empty state when the database is not configured or contains no published listings
+- Individual business profile pages
+- Listing links for phone, email, website, WhatsApp and map directions when verified data exists
+- Sitemap and robots routes
+- PostgreSQL schema with categories, listings and private business submissions
+- Row Level Security: public visitors can read verified, published listings only
+- GitHub Actions workflow for lint, TypeScript checks and production build
 
-## Product integrity
+## Database setup
 
-Do not publish invented businesses, addresses, opening hours, ratings, reviews or testimonials. Verify business details and get permission before publishing contact details or photos. Keep verification dates and sources. The directory intentionally shows an empty state until real listings are ready.
+See [Supabase setup](docs/supabase-setup.md). The migration is at `supabase/migrations/202612170001_initial_directory.sql`.
 
-## Launch requirements
+There is not yet a secure in-app admin dashboard or public business-submission form. Manage initial listings directly in the Supabase dashboard, verify them, and only then set `status = 'published'` and `is_verified = true`. Do not create public write policies to bypass this restriction.
 
-See [docs/launch-checklist.md](docs/launch-checklist.md). The project is not production-launched: the Supabase project, production environment variables, admin authentication/workflow, real business data, legal policies, domain and live deployment still need owner-side setup and verification.
+## Not yet launch-ready
 
-## Commercial approach
+- No verified local business records have been supplied or loaded.
+- No in-app admin authentication or moderation dashboard.
+- No public enquiry or submission form.
+- No real contact/support channel has been configured.
+- No production domain or hosting deployment has been confirmed.
+- The privacy page remains a pre-launch placeholder and must be replaced before collecting personal data.
 
-Start with free, verified profiles. Measure whether the platform produces useful enquiries before charging businesses. Sponsored placements must be clearly labelled and must never be confused with verification or editorial recommendations.
+See [the launch checklist](docs/launch-checklist.md) before public release.
