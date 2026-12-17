@@ -20,6 +20,7 @@ export type DirectoryListing = {
 export async function getPublishedListings(options: {
   query?: string;
   category?: string;
+  slug?: string;
 } = {}): Promise<DirectoryListing[] | null> {
   const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -34,6 +35,7 @@ export async function getPublishedListings(options: {
     );
     endpoint.searchParams.set("status", "eq.published");
     endpoint.searchParams.set("order", "name.asc");
+    if (options.slug) endpoint.searchParams.set("slug", `eq.${options.slug}`);
     if (options.category) {
       endpoint.searchParams.set("categories.slug", `eq.${options.category}`);
     }
