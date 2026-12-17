@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dsc-itn.vercel.app";
+import { SITE_URL } from "@/lib/env";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["", "/explore", "/guides", "/about", "/for-businesses", "/contact", "/privacy", "/eldoret-services"];
