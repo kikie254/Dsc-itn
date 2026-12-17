@@ -1,0 +1,62 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { formatPriceLevel, getPublishedListing } from "@/lib/directory";
+
+type ListingPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata({ params }: ListingPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const listing = await getPublishedListing(slug);
+  if (!listing) return { title: "Listing not found" };
+  return {
+    title: listing.name,
+    description: listing.short_description || `Discover ${listing.name} in Iten, Kenya.`
+  };
+}
+
+export default async function ListingPage({ params }: ListingPageProps) {
+  const { slug } = await params;
+  const listing = await getPublishedListing(slug);
+  if (!listing) notFound();
+
+  const mapUrl = listing.latitude !== null && listing.longitude !== null
+    ? `https://www.google.com/maps/search/?api=1&query=${listing.latitude},${listing.longitude}`
+    : listing.address
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.address + ", Iten, Kenya")}`
+      : null;
+
+  return (
+    <main className="subpage">
+      <header className="subpage-header">
+        <div className="page-shell subpage-header-inner">
+          <Link className="brand" href="/"><span className="brand-mark-simple" aria-hidden="true">⌁</span><span className="brand-wordmark">DISCOVER <b>ITEN</b></span></Link>
+          <nav aria-label="Main navigation"><Link href="/explore">Explore</Link><Link href="/guides">Visitor guide</Link><Link href="/for-businesses">For businesses</Link></nav>
+        </div>
+      </header>
+      <section className="page-shell listing-detail">
+        <Link className="underlined-link" href="/explore">← Back to the directory</Link>
+        <p className="eyebrow section-kicker">{listing.categories?.name ?? "LOCAL BUSINESS"}</p>
+        <h1>{listing.name}</h1>
+        {listing.is_verified ? <p className="verified-label detail-verified">Information checked{listing.verified_at ? ` · ${new Date(listing.verified_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}` : ""}</p> : null}
+        {listing.cover_image_url ? <img className="listing-detail-image" src={listing.cover_image_url} alt={`${listing.name} in Iten`} /> : null}
+        <p className="listing-detail-lead">{listing.short_description}</p>
+        {listing.description ? <div className="listing-description"><p>{listing.description}</p></div> : null}
+        <div className="listing-facts">
+          {listing.address || listing.area ? <div><span>LOCATION</span><strong>{listing.address ?? listing.area}{listing.address && listing.area ? `, ${listing.area}` : ""}, Iten, Kenya</strong></div> : null}
+          {formatPriceLevel(listing.price_level) ? <div><span>PRICE GUIDE</span><strong>{formatPriceLevel(listing.price_level)}</strong></div> : null}
+          {listing.phone ? <div><span>PHONE</span><strong><a href={`tel:${listing.phone}`}>{listing.phone}</a></strong></div> : null}
+          {listing.email ? <div><span>EMAIL</span><strong><a href={`mailto:${listing.email}`}>{listing.email}</a></strong></div> : null}
+          {listing.website ? <div><span>WEBSITE</span><strong><a href={listing.website} target="_blank" rel="noreferrer">Visit website ↗</a></strong></div> : null}
+          {listing.instagram ? <div><span>INSTAGRAM</span><strong><a href={listing.instagram} target="_blank" rel="noreferrer">View profile ↗</a></strong></div> : null}
+          {listing.whatsapp ? <div><span>WHATSAPP</span><strong><a href={`https://wa.me/${listing.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer">Message on WhatsApp ↗</a></strong></div> : null}
+          {mapUrl ? <div><span>MAP</span><strong><a href={mapUrl} target="_blank" rel="noreferrer">Open directions ↗</a></strong></div> : null}
+        </div>
+        <p className="listing-detail-disclaimer">Details are provided for visitor convenience. Contact the business directly to confirm current services, availability, prices and opening hours before travelling.</p>
+      </section>
+      <footer className="simple-footer"><div className="page-shell"><span>© {new Date().getFullYear()} Discover Iten</span><span>ITEN, KENYA</span></div></footer>
+    </main>
+  );
+}
