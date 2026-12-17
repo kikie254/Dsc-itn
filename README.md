@@ -26,7 +26,7 @@ Discover Iten is an independent, visitor-first discovery guide for Iten, Kenya. 
 - Static, typed directory data in `data/listings.ts`
 - No visitor accounts, database, API credentials or runtime directory service
 
-A database is deliberately not part of this MVP. The current directory is small, and a database would add cost, configuration and security responsibilities without solving a real problem. Reconsider one only when there is a concrete need for non-developer content editing, workflow automation or a larger catalogue.
+A database is deliberately not part of this MVP. Keep the catalogue small and manually curated until real operational needs justify more infrastructure. The current directory is small, and a database would add cost, configuration and security responsibilities without solving a real problem. Reconsider one only when there is a concrete need for non-developer content editing, workflow automation or a larger catalogue.
 
 ## Run locally
 
