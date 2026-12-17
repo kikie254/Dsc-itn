@@ -22,6 +22,18 @@ export default async function ListingPage({ params }: ListingPageProps) {
   const listing = await getPublishedListing(slug);
   if (!listing) notFound();
 
+  const externalUrl = (value: string | null) => {
+    if (!value) return null;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : null;
+    } catch {
+      return null;
+    }
+  };
+  const websiteUrl = externalUrl(listing.website);
+  const instagramUrl = externalUrl(listing.instagram);
+  const whatsappNumber = listing.whatsapp?.replace(/\\D/g, "") ?? "";
   const mapUrl = listing.latitude !== null && listing.longitude !== null
     ? `https://www.google.com/maps/search/?api=1&query=${listing.latitude},${listing.longitude}`
     : listing.address
@@ -49,9 +61,9 @@ export default async function ListingPage({ params }: ListingPageProps) {
           {formatPriceLevel(listing.price_level) ? <div><span>PRICE GUIDE</span><strong>{formatPriceLevel(listing.price_level)}</strong></div> : null}
           {listing.phone ? <div><span>PHONE</span><strong><a href={`tel:${listing.phone}`}>{listing.phone}</a></strong></div> : null}
           {listing.email ? <div><span>EMAIL</span><strong><a href={`mailto:${listing.email}`}>{listing.email}</a></strong></div> : null}
-          {listing.website ? <div><span>WEBSITE</span><strong><a href={listing.website} target="_blank" rel="noreferrer">Visit website ↗</a></strong></div> : null}
-          {listing.instagram ? <div><span>INSTAGRAM</span><strong><a href={listing.instagram} target="_blank" rel="noreferrer">View profile ↗</a></strong></div> : null}
-          {listing.whatsapp ? <div><span>WHATSAPP</span><strong><a href={`https://wa.me/${listing.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer">Message on WhatsApp ↗</a></strong></div> : null}
+          {websiteUrl ? <div><span>WEBSITE</span><strong><a href={websiteUrl} target="_blank" rel="noreferrer">Visit website ↗</a></strong></div> : null}
+          {instagramUrl ? <div><span>INSTAGRAM</span><strong><a href={instagramUrl} target="_blank" rel="noreferrer">View profile ↗</a></strong></div> : null}
+          {whatsappNumber.length >= 8 ? <div><span>WHATSAPP</span><strong><a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer">Message on WhatsApp ↗</a></strong></div> : null}
           {mapUrl ? <div><span>MAP</span><strong><a href={mapUrl} target="_blank" rel="noreferrer">Open directions ↗</a></strong></div> : null}
         </div>
         <p className="listing-detail-disclaimer">Details are provided for visitor convenience. Contact the business directly to confirm current services, availability, prices and opening hours before travelling.</p>
