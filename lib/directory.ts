@@ -33,7 +33,8 @@ export const categories: Array<DirectoryCategory & { description: string; keywor
   { name: "Training", slug: "training", description: "Training facilities, running groups and athlete support.", keywords: "run running camp coach gym track athlete altitude" },
   { name: "Food & dining", slug: "food", description: "Places to eat, coffee and everyday food options.", keywords: "restaurant cafe coffee meal food dining" },
   { name: "Essential services", slug: "essentials", description: "Useful services for getting settled and around town.", keywords: "transport taxi health clinic pharmacy bank internet sim" },
-  { name: "Experiences", slug: "experiences", description: "Local places, viewpoints and things to discover.", keywords: "tour sightseeing viewpoint visit explore trip" }
+  { name: "Experiences", slug: "experiences", description: "Local places, viewpoints and things to discover.", keywords: "sightseeing viewpoint visit explore trip" },
+  { name: "Tours & travel", slug: "tours-travel", description: "Safari operators, guided journeys, transfers and travel planning.", keywords: "safari tours travel tour operator wildlife game drive airport transfer itinerary guide" }
 ];
 
 export function getPublishedListings(): DirectoryListing[] {
