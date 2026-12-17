@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const categories = [
   {
@@ -116,15 +117,16 @@ export default function HomePage() {
               </div>
             </div>
             <div className="hero-visual" aria-label="Illustration of the highland landscape around Iten">
-              <div className="hero-image-frame">
-                <div className="landscape-art">
-                  <div className="landscape-sun"></div>
-                  <div className="landscape-ridge ridge-back"></div>
-                  <div className="landscape-ridge ridge-mid"></div>
-                  <div className="landscape-ridge ridge-front"></div>
-                  <div className="landscape-road"></div>
-                  <div className="landscape-caption"><span>KENYA</span><span>ITEN · ELGEYO-MARAKWET</span></div>
-                </div>
+              <div className="hero-image-frame hero-photo-frame">
+                <Image
+                  src="/images/iten-gateway-hero.webp"
+                  alt="Welcome to Iten, Home of Champions — the town entrance arch"
+                  fill
+                  priority
+                  sizes="(max-width: 760px) 100vw, 48vw"
+                  className="hero-photo"
+                />
+                <div className="hero-photo-caption"><span>WELCOME TO ITEN</span><span>HOME OF CHAMPIONS · KENYA</span></div>
               </div>
               <div className="visual-note">
                 <span className="note-rule"></span>
@@ -200,6 +202,46 @@ export default function HomePage() {
               </div>
               <Link className="underlined-link" href="/guides">Read the visitor guide <span>→</span></Link>
             </div>
+          </div>
+        </section>
+
+        
+        <section className="local-photo-section section-pad" aria-labelledby="local-photo-title">
+          <div className="page-shell">
+            <div className="local-photo-heading">
+              <div>
+                <p className="eyebrow section-kicker">A SENSE OF PLACE</p>
+                <h2 id="local-photo-title">Look beyond<br /><em>the town.</em></h2>
+              </div>
+              <p>From the Kerio Valley escarpment to the dramatic river gorge, the wider landscape is part of what makes this corner of Kenya distinctive.</p>
+            </div>
+            <div className="local-photo-grid">
+              <figure className="local-photo-card local-photo-wide">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/3/3c/KERIO_VIEW_POINT_ON_THE_KIEYO_ESCARPMENT_-_ITEN_KENYA.jpg"
+                  alt="Wide view across the Kerio Valley from the Iten escarpment"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  <span><strong>Kerio Viewpoint</strong><small>The escarpment above the Kerio Valley</small></span>
+                  <small>Photo: Elias Yator · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:KERIO_VIEW_POINT_ON_THE_KIEYO_ESCARPMENT_-_ITEN_KENYA.jpg" target="_blank" rel="noreferrer">Source</a></small>
+                </figcaption>
+              </figure>
+              <figure className="local-photo-card">
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/4/4d/A_section_of_cheploch_gorge.jpg"
+                  alt="The narrow rocky channel of Cheploch Gorge on the River Kerio"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  <span><strong>Cheploch Gorge</strong><small>A wider-region excursion along the River Kerio</small></span>
+                  <small>Photo: Ronguno Bernard · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:A_section_of_cheploch_gorge.jpg" target="_blank" rel="noreferrer">Source</a></small>
+                </figcaption>
+              </figure>
+            </div>
+            <p className="photo-credit-note">The two landscape photographs are shared under Creative Commons Attribution-ShareAlike 4.0. They are credited to their photographers and linked to their original source pages. The Cheploch Gorge image depicts a destination in the wider county, not in Iten town.</p>
           </div>
         </section>
 
