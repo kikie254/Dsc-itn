@@ -736,3 +736,108 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .local-photo-card figcaption small { font-size: 11px; }
   .photo-credit-note { font-size: 10px; }
 }
+
+
+/* Site-wide readability standard: comfortable text sizes on desktop and mobile */
+body { font-size: 16px; }
+p { font-size: 16px; line-height: 1.75; }
+small { font-size: 13px; line-height: 1.65; }
+.desktop-nav a, .subpage-header nav a { font-size: 14px; line-height: 1.5; }
+.header-cta, .button, .search-form button { font-size: 14px; line-height: 1.4; }
+.eyebrow { font-size: 12px; line-height: 1.6; letter-spacing: .12em; }
+.hero-description, .intro-content p, .section-aside, .guide-intro,
+.business-inner > div:first-child > p:not(.eyebrow),
+.business-page-hero p:not(.eyebrow), .subpage-lead,
+.guide-article h3, .guide-article p:not(.eyebrow),
+.contact-panel > p:not(.eyebrow), .not-found > p:not(.eyebrow),
+.listing-card-body > p:not(.listing-category), .listing-card-content > p,
+.listing-description, .listing-detail-disclaimer,
+.directory-map-copy > p:not(.eyebrow), .active-filter-description,
+.eldoret-intro-note p, .eldoret-provider-main > p:not(.eyebrow),
+.local-option > p:not(.eyebrow), .guide-regional-note,
+.local-photo-heading > p, .photo-credit-note,
+.process-steps p, .onboarding-note, .benefit-row p,
+.directory-note p, .empty-state p { font-size: 15px; line-height: 1.8; }
+.search-form input, .directory-filter-search input { font-size: 16px; line-height: 1.5; }
+.search-form input::placeholder, .directory-filter-search input::placeholder { font-size: 15px; }
+.quick-links a, .text-link, .underlined-link, .directory-card-link,
+.listing-actions a, .eldoret-provider-actions a, .local-option > a,
+.footer-column a, .mobile-menu nav a { font-size: 14px; line-height: 1.6; }
+.quick-links span, .category-card-top, .guide-list-number,
+.guide-list-copy small, .directory-count, .directory-number,
+.listing-category, .listing-card-meta, .verified-label,
+.listing-facts span, .eldoret-provider-facts span,
+.eldoret-provider-number, .business-aside p,
+.footer-column > span, .hero-bottom, .hero-index,
+.hero-photo-caption, .local-photo-card figcaption small,
+.map-attribution, .business-page-stamp span { font-size: 12px; line-height: 1.6; }
+.category-card-copy p, .directory-card-description,
+.guide-list-copy strong, .directory-note strong,
+.eldoret-intro-note strong, .eldoret-provider-facts strong,
+.listing-facts strong, .benefit-row > span,
+.process-steps span, .business-aside-small,
+.footer-brand-block p, .footer-bottom, .simple-footer > div,
+.photo-credit-note { font-size: 13px; line-height: 1.7; }
+.category-card-copy h3 { font-size: 25px; line-height: 1.25; }
+.directory-card-title { font-size: 27px; line-height: 1.25; }
+.listing-card h3 { font-size: 26px; line-height: 1.25; }
+.listing-location { font-size: 13px; line-height: 1.6; }
+.listing-detail-lead { font-size: 24px; line-height: 1.5; }
+.eldoret-provider-main h2 { line-height: 1.25; }
+.local-photo-card figcaption strong { font-size: 23px; line-height: 1.3; }
+.category-filter, .filter-reset { font-size: 14px; line-height: 1.4; padding: 11px 14px; }
+.mobile-menu nav a { padding: 14px 0; }
+.footer-column { gap: 15px; }
+.footer-main { row-gap: 40px; }
+@media (max-width: 760px) {
+  body, p { font-size: 16px; line-height: 1.8; }
+  .hero-description, .subpage-lead, .intro-content p, .section-aside,
+  .guide-intro, .business-inner > div:first-child > p:not(.eyebrow),
+  .business-page-hero p:not(.eyebrow), .guide-article p:not(.eyebrow),
+  .guide-article h3, .contact-panel > p:not(.eyebrow),
+  .not-found > p:not(.eyebrow), .listing-card-content > p,
+  .listing-description, .listing-detail-disclaimer,
+  .directory-map-copy > p:not(.eyebrow), .active-filter-description,
+  .eldoret-intro-note p, .eldoret-provider-main > p:not(.eyebrow),
+  .local-option > p:not(.eyebrow), .guide-regional-note,
+  .local-photo-heading > p, .photo-credit-note,
+  .process-steps p, .onboarding-note, .benefit-row p,
+  .directory-note p, .empty-state p { font-size: 16px; line-height: 1.8; }
+  .search-form input, .directory-filter-search input { font-size: 16px; }
+  .search-form button, .button, .header-cta { font-size: 15px; }
+  .quick-links a, .text-link, .underlined-link, .directory-card-link,
+  .listing-actions a, .eldoret-provider-actions a, .local-option > a,
+  .footer-column a, .mobile-menu nav a { font-size: 15px; }
+  .quick-links span, .category-card-top, .guide-list-number,
+  .guide-list-copy small, .directory-count, .directory-number,
+  .listing-category, .listing-card-meta, .verified-label,
+  .listing-facts span, .eldoret-provider-facts span,
+  .eldoret-provider-number, .business-aside p,
+  .footer-column > span, .hero-bottom, .hero-index,
+  .hero-photo-caption, .local-photo-card figcaption small,
+  .map-attribution, .business-page-stamp span { font-size: 12px; }
+  .category-card-copy p, .directory-card-description,
+  .guide-list-copy strong, .directory-note strong,
+  .eldoret-intro-note strong, .eldoret-provider-facts strong,
+  .listing-facts strong, .benefit-row > span,
+  .process-steps span, .business-aside-small,
+  .footer-brand-block p, .footer-bottom, .simple-footer > div { font-size: 14px; }
+  .category-card-copy h3 { font-size: 23px; }
+  .directory-card-title, .listing-card h3 { font-size: 24px; }
+  .listing-location { font-size: 14px; }
+  .local-photo-card figcaption strong { font-size: 23px; }
+  .subpage-header nav a { font-size: 13px; }
+  .subpage-header nav { gap: 12px; }
+  .category-filter, .filter-reset { font-size: 14px; padding: 10px 12px; }
+  .footer-bottom { gap: 15px; letter-spacing: .04em; }
+}
+@media (max-width: 460px) {
+  .brand-wordmark { font-size: 12px; }
+  .hero h1 { font-size: clamp(52px, 13vw, 61px); }
+  .search-form input { font-size: 15px; }
+  .search-form button { font-size: 14px; padding-inline: 12px; }
+  .subpage-header nav a { font-size: 12px; }
+  .hero-bottom { font-size: 11px; }
+  .category-card-copy p { font-size: 14px; }
+  .footer-bottom { font-size: 12px; }
+}
