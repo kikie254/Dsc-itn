@@ -57,6 +57,7 @@ export default function DirectoryBrowser({
             onClick={() => {
               setQuery("");
               setSelectedCategory("");
+              track("directory_filters_cleared");
             }}
             disabled={!query && !selectedCategory}
           >
@@ -117,6 +118,7 @@ export default function DirectoryBrowser({
             href="https://www.openstreetmap.org/?mlat=0.67&mlon=35.51#map=14/0.67/35.51"
             target="_blank"
             rel="noreferrer"
+            onClick={() => track("directory_map_open")}
           >
             Open larger map <span>↗</span>
           </a>
