@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/next";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dsc-itn.vercel.app";
 
@@ -48,7 +47,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}<Analytics /></body>
+      <body>{children}</body>
     </html>
   );
 }
