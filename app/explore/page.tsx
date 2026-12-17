@@ -19,7 +19,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
   const listings = await getPublishedListings();
   const filteredCategories = categories.filter((item) => {
     const categoryMatch = !selectedCategory || item.slug === selectedCategory;
-    const queryMatch = !normalizedQuery || `${item.title} ${item.description} ${item.keywords}`.toLocaleLowerCase().includes(normalizedQuery);
+    const queryMatch = !normalizedQuery || `${item.name} ${item.description} ${item.keywords}`.toLocaleLowerCase().includes(normalizedQuery);
     return categoryMatch && queryMatch;
   });
   const filteredListings = listings.filter((item) => {
@@ -59,7 +59,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
             {filteredCategories.map((item, index) => (
               <Link className="directory-card" href={`/explore?category=${item.slug}`} key={item.slug}>
                 <span className="directory-number">0{index + 1}</span>
-                <span className="directory-card-title">{item.title}</span>
+                <span className="directory-card-title">{item.name}</span>
                 <span className="directory-card-description">{item.description}</span>
                 <span className="directory-card-link">Browse category <b>↗</b></span>
               </Link>
