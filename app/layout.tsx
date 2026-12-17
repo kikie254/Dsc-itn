@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";\nimport { SITE_URL } from "@/lib/env";
-
-const siteUrl = SITE_URL;
+import "./globals.css";
+import { SITE_URL } from "@/lib/env";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Discover Iten — Find your place in Iten",
     template: "%s | Discover Iten"
@@ -18,7 +17,7 @@ export const metadata: Metadata = {
       "Explore Iten with confidence. Find places to stay, train, eat and experience the Home of Champions.",
     type: "website",
     locale: "en_KE",
-    url: siteUrl
+    url: SITE_URL
   },
   robots: {
     index: true,
@@ -37,6 +36,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Discover Iten",
+    url: SITE_URL,
+    description: "A practical local guide to accommodation, training, food, essential services and experiences in Iten, Kenya."
+  };
+
   return (
     <html lang="en">
       <head>
@@ -47,7 +54,15 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>\n        {children}\n        <script\n          type="application/ld+json"\n          dangerouslySetInnerHTML={{\n            __html: JSON.stringify({\n              "@context": "https://schema.org",\n              "@type": "WebSite",\n              name: "Discover Iten",\n              url: SITE_URL,\n              description: "A practical local guide to accommodation, training, food, essential services and experiences in Iten, Kenya."\n            }).replace(/</g, "\\\\u003c")\n          }}\n        />\n      </body>
+      <body>
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c")
+          }}
+        />
+      </body>
     </html>
   );
 }
