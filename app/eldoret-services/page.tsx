@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 const pageTitle = "Specialist and visitor services near Iten";
 const pageDescription =
-  "Find services in Iten first, plus selected Eldoret options for foreign exchange, specialist healthcare, medical imaging and transport.";
+  "Find services in Iten first, plus selected Eldoret options for foreign exchange, specialist healthcare and medical imaging.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -110,20 +110,7 @@ const providers: Provider[] = [
     source: "Hospital radiology page",
     sourceUrl: "https://www.eldorethospital.com/radiology.html",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Eldoret+Hospital+Makasembo+Road+Eldoret"
-  },
-  {
-    category: "Airport transfers & car hire · Eldoret",
-    name: "Eliners Tours & Car Hire",
-    location: "Mini Market Building, Office 04, Eldoret Eastleigh, Kenya",
-    phone: "+254 714 392 633",
-    website: "https://www.elinerstourscarhire.com/",
-    summary:
-      "Advertises airport transfers, self-drive and chauffeur-driven car hire, including routes to Iten. Treat this as an additional transport provider to compare with Iten-based operators. Confirm pickup point, vehicle, fare and availability directly.",
-    source: "Provider website",
-    sourceUrl: "https://www.elinerstourscarhire.com/contact-us",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Eliners+Tours+%26+Car+Hire+Mini+Market+Building+Eldoret"
-  }
-];
+  }];
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
@@ -157,7 +144,7 @@ export default function EldoretServicesPage() {
         <div className="eldoret-intro-note">
           <strong>This is not a list of everything missing in Iten.</strong>
           <p>
-            Research found local sports massage and recovery, hospital care and courier
+            Research found sports massage and recovery, hospital care and courier
             access in Iten. The Eldoret listings are additional or specialist
             options, not claims that these services do not exist locally. The
             clearest service gaps identified are access to a licensed forex bureau
