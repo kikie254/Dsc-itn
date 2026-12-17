@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { track } from "@vercel/analytics";
 import type { DirectoryCategory, DirectoryListing } from "@/lib/directory";
 
 type DirectoryBrowserProps = {
@@ -72,6 +73,7 @@ export default function DirectoryBrowser({
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => { if (event.key === "Enter" && query.trim()) track("directory_search", { query: query.trim() }); }}
             placeholder="Search places, services or areas..."
           />
         </label>
@@ -80,7 +82,7 @@ export default function DirectoryBrowser({
             type="button"
             className={!selectedCategory ? "category-filter active" : "category-filter"}
             aria-pressed={!selectedCategory}
-            onClick={() => setSelectedCategory("")}
+            onClick={() => { setSelectedCategory(""); track("directory_category_filter", { category: "all" }); }}
           >
             All categories
           </button>
@@ -90,7 +92,7 @@ export default function DirectoryBrowser({
               key={category.slug}
               className={selectedCategory === category.slug ? "category-filter active" : "category-filter"}
               aria-pressed={selectedCategory === category.slug}
-              onClick={() => setSelectedCategory(category.slug)}
+              onClick={() => { setSelectedCategory(category.slug); track("directory_category_filter", { category: category.slug }); }}
             >
               {category.name}
             </button>
@@ -158,12 +160,12 @@ export default function DirectoryBrowser({
                   <span>{listing.categories.name}</span>
                   {listing.is_verified ? <span className="verified-label">Information checked</span> : null}
                 </div>
-                <h3><Link href={"/explore/" + listing.slug}>{listing.name}</Link></h3>
+                <h3><Link href={"/explore/" + listing.slug} onClick={() => track("business_profile_open", { business: listing.slug })}>{listing.name}</Link></h3>
                 <p>{listing.short_description}</p>
                 {listing.area || listing.address ? (
                   <span className="listing-location">{listing.area ?? listing.address}</span>
                 ) : null}
-                <Link className="underlined-link" href={"/explore/" + listing.slug}>
+                <Link className="underlined-link" href={"/explore/" + listing.slug} onClick={() => track("business_profile_open", { business: listing.slug })}>
                   View details <span>→</span>
                 </Link>
               </div>
