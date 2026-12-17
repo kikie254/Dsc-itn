@@ -841,3 +841,85 @@ small { font-size: 13px; line-height: 1.65; }
   .category-card-copy p { font-size: 14px; }
   .footer-bottom { font-size: 12px; }
 }
+
+
+/* Final readability pass: raise remaining micro-copy and dense directory text */
+.quick-links span, .landscape-caption, .hero-index, .hero-bottom,
+.guide-art-label, .guide-art-foot, .footer-column > span,
+.footer-bottom, .directory-count, .directory-number,
+.simple-footer > div, .business-page-stamp span,
+.guide-article-number, .listing-category, .listing-card-meta,
+.verified-label, .listing-facts span, .map-attribution,
+.eldoret-provider-facts span, .local-photo-card figcaption small,
+.search-context, .listing-location, .listing-detail-disclaimer,
+.listing-facts strong, .eldoret-provider-facts strong,
+.category-card-top, .guide-list-number, .guide-list-copy small,
+.business-aside p, .business-aside-small, .directory-card-description,
+.directory-card-link, .directory-note strong, .directory-note p,
+.benefit-row > span, .benefit-row p, .process-steps span,
+.process-steps p, .onboarding-note, .business-page-stamp span,
+.listing-actions a, .active-filter-description,
+.directory-map-copy > p:not(.eyebrow), .eldoret-intro-note strong,
+.eldoret-intro-note p, .eldoret-provider-number,
+.eldoret-provider-main > p:not(.eyebrow),
+.eldoret-provider-actions a, .local-option > p:not(.eyebrow),
+.local-option > a, .guide-regional-note,
+.eldoret-hero .eyebrow, .eldoret-directory .eyebrow,
+.local-option .eyebrow, .eldoret-provider-main .eyebrow,
+.photo-credit-note, .category-filter, .filter-reset {
+  font-size: max(12px, 1em);
+  line-height: 1.65;
+}
+.category-card-copy p, .guide-intro, .guide-list-copy strong,
+.directory-card-description, .directory-note p,
+.benefit-row p, .process-steps p, .onboarding-note,
+.listing-card-body > p:not(.listing-category),
+.listing-card-content > p, .listing-detail-disclaimer,
+.active-filter-description, .directory-map-copy > p:not(.eyebrow),
+.eldoret-intro-note p, .eldoret-provider-main > p:not(.eyebrow),
+.local-option > p:not(.eyebrow), .guide-regional-note,
+.contact-panel > p:not(.eyebrow), .empty-state p,
+.guide-article p:not(.eyebrow) {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.listing-actions a, .eldoret-provider-actions a, .local-option > a,
+.directory-card-link, .category-filter, .filter-reset,
+.listing-facts strong, .footer-column a {
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .quick-links span, .landscape-caption, .hero-index, .hero-bottom,
+  .guide-art-label, .guide-art-foot, .footer-column > span,
+  .footer-bottom, .directory-count, .directory-number,
+  .simple-footer > div, .business-page-stamp span,
+  .guide-article-number, .listing-category, .listing-card-meta,
+  .verified-label, .listing-facts span, .map-attribution,
+  .eldoret-provider-facts span, .local-photo-card figcaption small,
+  .search-context, .listing-location, .listing-detail-disclaimer,
+  .category-card-top, .guide-list-number, .guide-list-copy small,
+  .business-aside p, .directory-number, .directory-count,
+  .listing-actions a, .active-filter-description,
+  .eldoret-provider-number, .eldoret-provider-actions a,
+  .local-option > a, .photo-credit-note {
+    font-size: 13px;
+  }
+  .category-card-copy p, .guide-intro, .guide-list-copy strong,
+  .directory-card-description, .directory-note p,
+  .benefit-row p, .process-steps p, .onboarding-note,
+  .listing-card-body > p:not(.listing-category),
+  .listing-card-content > p, .listing-detail-disclaimer,
+  .active-filter-description, .directory-map-copy > p:not(.eyebrow),
+  .eldoret-intro-note p, .eldoret-provider-main > p:not(.eyebrow),
+  .local-option > p:not(.eyebrow), .guide-regional-note,
+  .contact-panel > p:not(.eyebrow), .empty-state p,
+  .guide-article p:not(.eyebrow) {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .listing-actions a, .eldoret-provider-actions a, .local-option > a,
+  .directory-card-link, .category-filter, .filter-reset,
+  .listing-facts strong, .footer-column a {
+    font-size: 15px;
+  }
+}
