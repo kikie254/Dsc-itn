@@ -51,7 +51,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
       </section>
       <section className="page-shell directory-section">
         <div className="directory-heading">
-          <div><p className="eyebrow section-kicker">BROWSE BY NEED</p><h2>{selectedCategory ? categories.find((item) => item.slug === selectedCategory)?.title ?? "Explore categories" : "What are you looking for?"}</h2></div>
+          <div><p className="eyebrow section-kicker">BROWSE BY NEED</p><h2>{selectedCategory ? categories.find((item) => item.slug === selectedCategory)?.name ?? "Explore categories" : "What are you looking for?"}</h2></div>
           <Link className="directory-count" href="/explore">VIEW ALL CATEGORIES ↗</Link>
         </div>
         {filteredCategories.length > 0 ? (
