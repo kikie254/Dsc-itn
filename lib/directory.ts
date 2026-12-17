@@ -1,3 +1,5 @@
+import { listings } from "@/data/listings";
+
 export type DirectoryCategory = {
   name: string;
   slug: string;
@@ -13,6 +15,7 @@ export type DirectoryListing = {
   area: string | null;
   phone: string | null;
   whatsapp: string | null;
+  email: string | null;
   website: string | null;
   instagram: string | null;
   latitude: number | null;
@@ -22,61 +25,23 @@ export type DirectoryListing = {
   cover_image_url: string | null;
   is_verified: boolean;
   verified_at: string | null;
-  categories: DirectoryCategory | null;
+  categories: DirectoryCategory;
 };
 
-const select = [
-  "id", "name", "slug", "short_description", "description", "address", "area",
-  "phone", "whatsapp", "website", "instagram", "latitude", "longitude",
-  "opening_hours", "price_level", "cover_image_url", "is_verified", "verified_at",
-  "categories(name,slug)"
-].join(",");
+export const categories: Array<DirectoryCategory & { description: string; keywords: string }> = [
+  { name: "Accommodation", slug: "accommodation", description: "Places to stay for a short visit or a longer training block.", keywords: "stay hotel guesthouse lodging rooms apartment" },
+  { name: "Training", slug: "training", description: "Training facilities, running groups and athlete support.", keywords: "run running camp coach gym track athlete altitude" },
+  { name: "Food & dining", slug: "food", description: "Places to eat, coffee and everyday food options.", keywords: "restaurant cafe coffee meal food dining" },
+  { name: "Essential services", slug: "essentials", description: "Useful services for getting settled and around town.", keywords: "transport taxi health clinic pharmacy bank internet sim" },
+  { name: "Experiences", slug: "experiences", description: "Local places, viewpoints and things to discover.", keywords: "tour sightseeing viewpoint visit explore trip" }
+];
 
-function supabaseConfig() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return null;
-  return { url: url.replace(/\/$/, ""), key };
+export function getPublishedListings(): DirectoryListing[] {
+  return listings.filter((listing) => listing.is_verified).slice().sort((a, b) => a.name.localeCompare(b.name));
 }
 
-async function publicRest<T>(path: string): Promise<T | null> {
-  const config = supabaseConfig();
-  if (!config) return null;
-
-  try {
-    const response = await fetch(`${config.url}/rest/v1/${path}`, {
-      headers: {
-        apikey: config.key,
-        Authorization: `Bearer ${config.key}`
-      },
-      next: { revalidate: 300 }
-    });
-    if (!response.ok) return null;
-    return (await response.json()) as T;
-  } catch {
-    return null;
-  }
-}
-
-export async function getPublishedListings(): Promise<DirectoryListing[]> {
-  const params = new URLSearchParams({
-    select,
-    status: "eq.published",
-    order: "name.asc",
-    limit: "100"
-  });
-  return (await publicRest<DirectoryListing[]>(`listings?${params.toString()}`)) ?? [];
-}
-
-export async function getPublishedListing(slug: string): Promise<DirectoryListing | null> {
-  const params = new URLSearchParams({
-    select,
-    status: "eq.published",
-    slug: `eq.${slug}`,
-    limit: "1"
-  });
-  const rows = await publicRest<DirectoryListing[]>(`listings?${params.toString()}`);
-  return rows?.[0] ?? null;
+export function getPublishedListing(slug: string): DirectoryListing | null {
+  return listings.find((listing) => listing.slug === slug && listing.is_verified) ?? null;
 }
 
 export function formatPriceLevel(level: number | null): string | null {
