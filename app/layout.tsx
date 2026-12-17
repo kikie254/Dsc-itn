@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
+import "./globals.css";\nimport { SITE_URL } from "@/lib/env";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dsc-itn.vercel.app";
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -47,7 +47,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>\n        {children}\n        <script\n          type="application/ld+json"\n          dangerouslySetInnerHTML={{\n            __html: JSON.stringify({\n              "@context": "https://schema.org",\n              "@type": "WebSite",\n              name: "Discover Iten",\n              url: SITE_URL,\n              description: "A practical local guide to accommodation, training, food, essential services and experiences in Iten, Kenya."\n            }).replace(/</g, "\\\\u003c")\n          }}\n        />\n      </body>
     </html>
   );
 }
