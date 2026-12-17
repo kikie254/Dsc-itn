@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dsc-itn.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Discover Iten — Find your place in Iten",
     template: "%s | Discover Iten"
@@ -9,12 +12,16 @@ export const metadata: Metadata = {
   description:
     "A practical local guide to accommodation, training, food, essential services and experiences in Iten, Kenya.",
   applicationName: "Discover Iten",
+  alternates: {
+    canonical: "/"
+  },
   openGraph: {
     title: "Discover Iten — Find your place in Iten",
     description:
       "Explore Iten with confidence. Find places to stay, train, eat and experience the Home of Champions.",
     type: "website",
-    locale: "en_KE"
+    locale: "en_KE",
+    url: siteUrl
   },
   robots: {
     index: true,
