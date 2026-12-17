@@ -1,19 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getPublishedListings } from "@/lib/directory";
+import { categories, getPublishedListings } from "@/lib/directory";
 
 export const metadata: Metadata = {
   title: "Explore Iten",
   description: "Explore verified accommodation, training, food, essential services and experiences in Iten, Kenya."
 };
-
-const categories = [
-  { title: "Accommodation", description: "Places to stay for a short visit or a longer training block.", slug: "accommodation", keywords: "stay hotel guesthouse lodging rooms apartment" },
-  { title: "Training", description: "Training facilities, running groups and athlete support.", slug: "training", keywords: "run running camp coach gym track athlete altitude" },
-  { title: "Food & dining", description: "Places to eat, coffee and everyday food options.", slug: "food", keywords: "restaurant cafe coffee meal food dining" },
-  { title: "Essential services", description: "Useful services for getting settled and around town.", slug: "essentials", keywords: "transport taxi health clinic pharmacy bank internet sim" },
-  { title: "Experiences", description: "Local places, viewpoints and things to discover.", slug: "experiences", keywords: "tour sightseeing viewpoint visit explore trip" }
-];
 
 type ExplorePageProps = {
   searchParams: Promise<{ q?: string; category?: string }>;
@@ -31,7 +23,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
     return categoryMatch && queryMatch;
   });
   const filteredListings = listings.filter((item) => {
-    const categoryMatch = !selectedCategory || item.categories?.slug === selectedCategory;
+    const categoryMatch = !selectedCategory || item.categories.slug === selectedCategory;
     const searchable = `${item.name} ${item.short_description} ${item.description} ${item.area ?? ""} ${item.address ?? ""}`.toLocaleLowerCase();
     return categoryMatch && (!normalizedQuery || searchable.includes(normalizedQuery));
   });
@@ -85,7 +77,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
               <article className="listing-card" key={listing.id}>
                 {listing.cover_image_url ? <img src={listing.cover_image_url} alt="" loading="lazy" /> : <div className="listing-image-placeholder" aria-hidden="true">ITEN</div>}
                 <div className="listing-card-content">
-                  <div className="listing-card-meta"><span>{listing.categories?.name ?? "Local business"}</span>{listing.is_verified ? <span className="verified-label">Information checked</span> : null}</div>
+                  <div className="listing-card-meta"><span>{listing.categories.name}</span>{listing.is_verified ? <span className="verified-label">Information checked</span> : null}</div>
                   <h3><Link href={`/explore/${listing.slug}`}>{listing.name}</Link></h3>
                   <p>{listing.short_description}</p>
                   {listing.area || listing.address ? <span className="listing-location">{listing.area ?? listing.address}</span> : null}
