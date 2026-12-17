@@ -2,18 +2,17 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Nearby services in Eldoret",
+  title: "Specialist and visitor services near Iten",
   description:
-    "Find selected Eldoret-based healthcare, physiotherapy, currency exchange, laundry, transport and courier providers useful to visitors staying in Iten."
+    "A practical guide to local Iten services and selected Eldoret-based specialist, foreign exchange and transport options for international visitors."
 };
 
-type RegionalProvider = {
+type Provider = {
   category: string;
   name: string;
   location: string;
   phone: string;
   email?: string;
-  whatsapp?: string;
   website?: string;
   summary: string;
   source: string;
@@ -21,78 +20,87 @@ type RegionalProvider = {
   mapUrl: string;
 };
 
-const providers: RegionalProvider[] = [
+const localOptions = [
   {
-    category: "Physiotherapy & sports recovery",
-    name: "Nova Physiotherapy & Sports Centre",
-    location: "Daima Towers, Eldoret, Kenya",
-    phone: "+254 715 292 871",
-    summary:
-      "A physiotherapy clinic listed in Eldoret. Contact the clinic to ask about assessment, rehabilitation appointments and whether it can support visitors travelling from Iten.",
-    source: "Business listing",
-    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Nova+Physiotherapy+%26+Sports+Centre+Daima+Towers+Eldoret",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Nova+Physiotherapy+%26+Sports+Centre+Daima+Towers+Eldoret"
+    category: "Sports massage & recovery",
+    name: "Iten Fitness & Sports Massage Therapy",
+    location: "MG53+969, Iten",
+    phone: "+254 724 928 852",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Iten+Fitness+Sports+Massage+Therapy"
   },
   {
-    category: "Hospital & diagnostics",
-    name: "LifeCare Multispeciality Hospital",
-    location: "Eldoret–Malaba Road, Eldoret, Kenya",
-    phone: "+254 730 950 000",
-    summary:
-      "A private multispeciality hospital in Eldoret. For urgent symptoms, use local emergency services or the nearest appropriate facility; call ahead for non-emergency appointments and confirm the department you need.",
-    source: "Business listing",
-    sourceUrl: "https://www.google.com/maps/search/?api=1&query=LifeCare+Multispeciality+Hospital+Eldoret",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=LifeCare+Multispeciality+Hospital+Eldoret"
+    category: "Local hospital & urgent care",
+    name: "Iten County Referral Hospital",
+    location: "Kerio Valley Road, Iten",
+    phone: "+254 758 722 028",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Iten+County+Referral+Hospital"
   },
   {
-    category: "Foreign currency exchange",
+    category: "Courier access point",
+    name: "G4S Courier Services — Iten",
+    location: "Kalyet Centre, Iten",
+    phone: null,
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=G4S+Courier+Services+Kalyet+Centre+Iten"
+  }
+];
+
+const providers: Provider[] = [
+  {
+    category: "Foreign currency exchange · Eldoret",
     name: "Wallstreet Bureau De Change Ltd",
     location: "Barngetuny Plaza, Uganda Road, Eldoret, Kenya",
     phone: "+254 733 665 555",
     email: "wallstreet756@gmail.com",
     summary:
-      "Listed in the Kenya Forex Bureau Association directory. Ask which currencies are available, the current rate, fees and identification requirements before travelling.",
-    source: "Kenya Forex Bureau Association",
-    sourceUrl: "https://www.kfra.or.ke/forex-bureau-members-directory/",
+      "The Central Bank of Kenya's February 2026 licensed forex-bureau directory lists Wallstreet at Barngetuny Plaza in Eldoret. No Iten-based bureau appears in that directory. Call to confirm the currencies available, today's rate, fees and identification requirements.",
+    source: "Central Bank of Kenya directory",
+    sourceUrl: "https://www.centralbank.go.ke/wp-content/uploads/2026/02/Directory-of-Licenced-Foreign-Exchange-Bureaus-Feb-2026.pdf",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Wallstreet+Bureau+De+Change+Barngetuny+Plaza+Eldoret"
   },
   {
-    category: "Laundry & dry cleaning",
-    name: "Royal Laundry & Dry Cleaners",
-    location: "Rock Centre, Eldoret–Iten Road, Eldoret, Kenya",
-    phone: "+254 790 212 210",
-    website: "https://www.royallaundryanddrycleaners.com/",
+    category: "Orthopaedic & trauma care · Eldoret",
+    name: "St. Luke's Orthopaedic & Trauma Hospital",
+    location: "Nandi Road area, Eldoret, Kenya",
+    phone: "+254 707 611 625",
     summary:
-      "Offers wash, dry, ironing, folding and dry-cleaning services. Its website advertises pickup and delivery; confirm whether collection or return delivery can be arranged at your accommodation in Iten.",
-    source: "Provider website",
-    sourceUrl: "https://www.royallaundryanddrycleaners.com/contact/",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Royal+Laundry+Rock+Centre+Eldoret+Iten+Road"
+      "An Eldoret hospital listed with an orthopaedic and trauma focus. This is a regional option to ask about for specialist assessment or referral needs that cannot be handled by a local provider. Confirm the relevant clinic, appointment and fees before travelling.",
+    source: "Business listing",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=St+Lukes+Orthopaedic+%26+Trauma+Hospital+Eldoret",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=St+Lukes+Orthopaedic+%26+Trauma+Hospital+Eldoret"
   },
   {
-    category: "Airport transfers & car hire",
+    category: "Physiotherapy & rehabilitation · Eldoret",
+    name: "Nova Physiotherapy & Sports Centre",
+    location: "Daima Towers, Eldoret, Kenya",
+    phone: "+254 715 292 871",
+    summary:
+      "An Eldoret physiotherapy clinic with a sports and musculoskeletal rehabilitation focus in public business information. It is an additional specialist option, not proof that physiotherapy is unavailable in Iten. Ask about the therapist's qualifications, assessment and treatment options.",
+    source: "Business listing",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Nova+Physiotherapy+%26+Sports+Centre+Daima+Towers+Eldoret",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Nova+Physiotherapy+%26+Sports+Centre+Daima+Towers+Eldoret"
+  },
+  {
+    category: "Private multispeciality hospital · Eldoret",
+    name: "LifeCare Multispeciality Hospital",
+    location: "Eldoret–Malaba Road, Eldoret, Kenya",
+    phone: "+254 730 950 000",
+    summary:
+      "A private multispeciality hospital in Eldoret and a possible referral option when a visitor needs a higher-level hospital assessment. Call ahead to confirm the department, clinician availability, costs and any referral requirements. For emergencies, seek the nearest appropriate emergency care rather than travelling unnecessarily.",
+    source: "Business listing",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=LifeCare+Multispeciality+Hospital+Eldoret",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=LifeCare+Multispeciality+Hospital+Eldoret"
+  },
+  {
+    category: "Airport transfers & car hire · Eldoret",
     name: "Eliners Tours & Car Hire",
     location: "Mini Market Building, Office 04, Eldoret Eastleigh, Kenya",
     phone: "+254 714 392 633",
-    whatsapp: "+254 714 392 633",
     website: "https://www.elinerstourscarhire.com/",
     summary:
-      "Advertises airport transfers, self-drive and chauffeur-driven car hire. Its website describes transfers to Iten; confirm pickup point, vehicle, fare and availability directly.",
+      "Advertises airport transfers, self-drive and chauffeur-driven car hire, including routes to Iten. Treat this as an additional transport provider to compare with Iten-based operators. Confirm pickup point, vehicle, fare and availability directly.",
     source: "Provider website",
     sourceUrl: "https://www.elinerstourscarhire.com/contact-us",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Eliners+Tours+%26+Car+Hire+Mini+Market+Building+Eldoret"
-  },
-  {
-    category: "Courier & parcel services",
-    name: "G4S Courier — Eldoret",
-    location: "Eldoret Main Offices, next to Paul's Bakery, Eldoret, Kenya",
-    phone: "+254 732 171 000",
-    email: "eldoret.branch@ke.g4s.com",
-    website: "https://www.g4s.com/",
-    summary:
-      "G4S lists an Eldoret office and service centres. Contact the branch to confirm parcel acceptance, delivery coverage, collection arrangements and current opening hours.",
-    source: "G4S office locator",
-    sourceUrl: "https://g4s-portal.logixplatform.com/office-loaction.html",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=G4S+Eldoret+Main+Offices+Pauls+Bakery"
   }
 ];
 
@@ -118,20 +126,20 @@ export default function EldoretServicesPage() {
       </header>
 
       <section className="subpage-hero page-shell eldoret-hero">
-        <p className="eyebrow section-kicker">BEYOND ITEN · ELDORET, KENYA</p>
-        <h1>When you need<br /><em>a little further.</em></h1>
+        <p className="eyebrow section-kicker">VISITOR SUPPORT · ITEN & ELDORET</p>
+        <h1>Know what is<br /><em>close at hand.</em></h1>
         <p className="subpage-lead">
-          Some specialist services may require a trip beyond Iten. This guide
-          points visitors to selected providers based in Eldoret, with contact
-          details and directions to help you enquire before making the journey.
+          Start with services in Iten. If you need a specialist, a licensed
+          foreign-exchange bureau or another provider beyond town, use the
+          selected Eldoret options below and confirm details before travelling.
         </p>
         <div className="eldoret-intro-note">
-          <strong>Important travel note</strong>
+          <strong>This is not a list of everything missing in Iten.</strong>
           <p>
-            These are Eldoret-based providers, not Iten branches. Their inclusion
-            does not mean they offer collection, delivery or appointments in Iten.
-            Contact each provider to confirm service, availability, price and
-            transport arrangements before travelling.
+            Research found local sports massage and recovery, hospital care,
+            courier access and laundry businesses in Iten. The Eldoret listings
+            are additional or specialist options, not claims that these services
+            do not exist locally.
           </p>
         </div>
       </section>
@@ -139,12 +147,34 @@ export default function EldoretServicesPage() {
       <section className="page-shell eldoret-directory">
         <div className="section-heading eldoret-section-heading">
           <div>
-            <p className="eyebrow section-kicker">SELECTED REGIONAL OPTIONS</p>
-            <h2>Useful services<br /><em>within reach.</em></h2>
+            <p className="eyebrow section-kicker">CHECK ITEN FIRST</p>
+            <h2>Services already<br /><em>found in town.</em></h2>
           </div>
           <p className="section-aside">
-            A starting shortlist for international athletes and other visitors.
-            It is not a ranking or endorsement.
+            These local listings help visitors avoid an unnecessary trip to
+            Eldoret. Call ahead to confirm current service and opening hours.
+          </p>
+        </div>
+        <div className="local-options-grid">
+          {localOptions.map((item) => (
+            <article className="local-option" key={item.name}>
+              <p className="eyebrow section-kicker">{item.category}</p>
+              <h3>{item.name}</h3>
+              <p>{item.location}</p>
+              {item.phone ? <a href={`tel:${item.phone.replace(/\s/g, "")}`}>{item.phone}</a> : null}
+              <a href={item.mapUrl} target="_blank" rel="noreferrer">Directions <Arrow /></a>
+            </article>
+          ))}
+        </div>
+
+        <div className="section-heading eldoret-section-heading">
+          <div>
+            <p className="eyebrow section-kicker">REGIONAL OPTIONS</p>
+            <h2>When you need<br /><em>a little further.</em></h2>
+          </div>
+          <p className="section-aside">
+            Selected Eldoret-based providers for services that may need specialist
+            support or a trip beyond Iten. This is not a ranking or endorsement.
           </p>
         </div>
 
@@ -162,7 +192,6 @@ export default function EldoretServicesPage() {
                   {provider.email ? <div><span>EMAIL</span><strong><a href={`mailto:${provider.email}`}>{provider.email}</a></strong></div> : null}
                 </div>
                 <div className="eldoret-provider-actions">
-                  {provider.whatsapp ? <a href={`https://wa.me/${provider.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">WhatsApp <Arrow /></a> : null}
                   {provider.website ? <a href={provider.website} target="_blank" rel="noreferrer">Provider website <Arrow /></a> : null}
                   <a href={provider.mapUrl} target="_blank" rel="noreferrer">Directions <Arrow /></a>
                   <a className="eldoret-source-link" href={provider.sourceUrl} target="_blank" rel="noreferrer">Source: {provider.source} <Arrow /></a>
@@ -175,12 +204,13 @@ export default function EldoretServicesPage() {
         <div className="directory-note eldoret-disclaimer">
           <span className="note-mark">i</span>
           <div>
-            <strong>Research shortlist — reconfirm before publication as a verified partner.</strong>
+            <strong>Public-source research — not partner verification.</strong>
             <p>
-              Details were compiled from public provider pages, official directories
-              and business listings. Discover Iten has not independently inspected
-              these premises or confirmed a commercial partnership. Contact details,
-              service coverage and operating hours can change.
+              Discover Iten has not independently inspected these premises or
+              confirmed commercial partnerships. Contact details, service
+              coverage, opening hours and prices can change. Confirm directly
+              before travelling. Medical listings are informational and are not
+              medical advice or endorsements.
             </p>
           </div>
         </div>
