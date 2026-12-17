@@ -12,9 +12,6 @@ export const metadata: Metadata = {
   description:
     "A practical local guide to accommodation, training, food, essential services and experiences in Iten, Kenya.",
   applicationName: "Discover Iten",
-  alternates: {
-    canonical: "/"
-  },
   openGraph: {
     title: "Discover Iten — Find your place in Iten",
     description:
