@@ -52,9 +52,9 @@ const providers: Provider[] = [
     phone: "+254 733 665 555",
     email: "wallstreet756@gmail.com",
     summary:
-      "The Central Bank of Kenya's February 2026 licensed forex-bureau directory lists Wallstreet at Barngetuny Plaza in Eldoret. No Iten-based bureau appears in that directory. Call to confirm the currencies available, today's rate, fees and identification requirements.",
+      "The Central Bank of Kenya's licensed-bureau directory lists Wallstreet in Eldoret. We did not find an Iten location in the directory during this research; recheck the live CBK directory before travelling. Call to confirm the currencies available, today's rate, fees and identification requirements.",
     source: "Central Bank of Kenya directory",
-    sourceUrl: "https://www.centralbank.go.ke/wp-content/uploads/2026/02/Directory-of-Licenced-Foreign-Exchange-Bureaus-Feb-2026.pdf",
+    sourceUrl: "https://centralbank.go.ke/licensed_institution/licenced-foreign-exchange-bureaus/",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Wallstreet+Bureau+De+Change+Barngetuny+Plaza+Eldoret"
   },
   {
@@ -81,14 +81,16 @@ const providers: Provider[] = [
   },
   {
     category: "Private multispeciality hospital · Eldoret",
-    name: "LifeCare Multispeciality Hospital",
-    location: "Eldoret–Malaba Road, Eldoret, Kenya",
-    phone: "+254 730 950 000",
+    name: "Eldoret Hospital — Radiology",
+    location: "Makasembo Road, Eldoret, Kenya",
+    phone: "+254 53 206 2000",
+    email: "info@eldorethospital.com",
+    website: "https://www.eldorethospital.com/radiology.html",
     summary:
-      "A private multispeciality hospital in Eldoret and a possible referral option when a visitor needs a higher-level hospital assessment. Call ahead to confirm the department, clinician availability, costs and any referral requirements. For emergencies, seek the nearest appropriate emergency care rather than travelling unnecessarily.",
-    source: "Business listing",
-    sourceUrl: "https://www.google.com/maps/search/?api=1&query=LifeCare+Multispeciality+Hospital+Eldoret",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=LifeCare+Multispeciality+Hospital+Eldoret"
+      "Eldoret Hospital publicly lists MRI, CT scan, X-ray, ultrasound, mammography and OPG services. Iten County Referral Hospital's public facility record lists X-ray and ultrasound; for MRI or CT, this Eldoret radiology department is a regional option. Confirm referrals, appointment availability and costs before travelling.",
+    source: "Hospital radiology page",
+    sourceUrl: "https://www.eldorethospital.com/radiology.html",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Eldoret+Hospital+Makasembo+Road+Eldoret"
   },
   {
     category: "Airport transfers & car hire · Eldoret",
@@ -136,10 +138,11 @@ export default function EldoretServicesPage() {
         <div className="eldoret-intro-note">
           <strong>This is not a list of everything missing in Iten.</strong>
           <p>
-            Research found local sports massage and recovery, hospital care,
-            courier access and laundry businesses in Iten. The Eldoret listings
-            are additional or specialist options, not claims that these services
-            do not exist locally.
+            Research found local sports massage and recovery, hospital care and courier
+            access in Iten. The Eldoret listings are additional or specialist
+            options, not claims that these services do not exist locally. The
+            clearest service gaps identified are access to a licensed forex bureau
+            and MRI/CT imaging.
           </p>
         </div>
       </section>
