@@ -1,13 +1,13 @@
 # Discover Iten
 
-Discover Iten is a visitor-first local discovery platform for Iten, Kenya. It is intended to help international athletes, visitors and residents find accommodation, training options, food, essential services and local experiences.
+Discover Iten is an independent, visitor-first discovery guide for Iten, Kenya. It helps international athletes, visitors and residents find accommodation, training options, food, essential services and local experiences.
 
 ## Product principles
 
-- Publish real businesses only; no fabricated names, locations, hours, prices, ratings or testimonials.
-- A profile must be reviewed and marked verified before it is visible publicly.
-- Make it clear when information may have changed and encourage visitors to confirm time-sensitive details.
-- Do not accept personal information until the relevant form, consent, privacy notice and retention process are ready.
+- Publish real businesses only; never fabricate names, locations, hours, prices, ratings or testimonials.
+- Only publish profiles after checking the business details and obtaining permission for published contact information and images.
+- Display a verification date and encourage visitors to confirm time-sensitive details directly.
+- Do not collect visitor personal information unless a clear purpose, privacy notice, consent and retention process are in place.
 
 ## Brand direction
 
@@ -23,54 +23,56 @@ Discover Iten is a visitor-first local discovery platform for Iten, Kenya. It is
 
 - Next.js App Router, React and TypeScript
 - Bespoke CSS design system
-- Supabase Postgres planned/used for public directory data
-- Public directory reads use the Supabase REST API and the anon key; Row Level Security is mandatory
+- Static, typed directory data in `data/listings.ts`
+- No visitor accounts, database, API credentials or runtime directory service
+
+A database is deliberately not part of this MVP. The current directory is small, and a database would add cost, configuration and security responsibilities without solving a real problem. Reconsider one only when there is a concrete need for non-developer content editing, workflow automation or a larger catalogue.
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env.local
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Environment
+## Add or update a business
 
-Set these values in `.env.local` for local development and in the hosting environment for Preview and Production:
+Edit `data/listings.ts` and add an object matching the `DirectoryListing` type. Use a unique, URL-friendly slug. Keep the profile unpublished by setting `is_verified: false` until the business is operating and its details have been checked. Only verified entries appear publicly.
 
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `NEXT_PUBLIC_SITE_URL` (the canonical deployed URL)
+Before setting `is_verified: true`:
 
-The anon key is intended for public use only when Row Level Security is correctly configured. Never put a Supabase service-role key in a `NEXT_PUBLIC_*` variable or commit any secret to Git.
+1. Confirm the business name, category and physical location with the business.
+2. Test phone, WhatsApp, website and map details.
+3. Get permission to publish contact details and any photos.
+4. Record the date details were checked in `verified_at`.
+5. Avoid claims about prices, opening hours, services or ratings unless they are sourced and current.
 
-## Current implementation
+Use `null` for unknown optional details. Do not guess. Use an absolute HTTPS URL for websites and image URLs. Phone numbers should include the country code; WhatsApp numbers should contain the international digits only (for Kenya, typically beginning with 254).
+
+After editing, run the quality checks below and deploy the commit. The profile becomes available at `/explore/<slug>`.
+
+## Quality checks
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+GitHub Actions runs these checks on pushes and pull requests to `main`.
+
+## Current status
 
 - Responsive homepage and visitor guide pages
-- Category discovery and query search
-- Supabase-backed public listing reads with a graceful empty state when the database is not configured or contains no published listings
-- Individual business profile pages
-- Listing links for phone, email, website, WhatsApp and map directions when verified data exists
+- Category discovery and directory search
+- Static directory data and individual business profile pages
+- Phone, email, website, WhatsApp and map links when verified data exists
 - Sitemap and robots routes
-- PostgreSQL schema with categories, listings and private business submissions
-- Row Level Security: public visitors can read verified, published listings only
-- GitHub Actions workflow for lint, TypeScript checks and production build
-
-## Database setup
-
-See [Supabase setup](docs/supabase-setup.md). The migration is at `supabase/migrations/202612170001_initial_directory.sql`.
-
-There is not yet a secure in-app admin dashboard or public business-submission form. Manage initial listings directly in the Supabase dashboard, verify them, and only then set `status = 'published'` and `is_verified = true`. Do not create public write policies to bypass this restriction.
-
-## Not yet launch-ready
-
-- No verified local business records have been supplied or loaded.
-- No in-app admin authentication or moderation dashboard.
-- No public enquiry or submission form.
-- No real contact/support channel has been configured.
-- No production domain or hosting deployment has been confirmed.
-- The privacy page remains a pre-launch placeholder and must be replaced before collecting personal data.
+- No verified business records have been supplied yet; the directory intentionally shows an honest empty state
+- No public business submission form or in-app content editor
+- No production domain or hosting deployment has been confirmed
+- The privacy page remains a pre-launch placeholder; do not add forms, analytics or other personal-data collection until it is replaced with a policy matching actual practices
 
 See [the launch checklist](docs/launch-checklist.md) before public release.
