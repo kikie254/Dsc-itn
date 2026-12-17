@@ -50,7 +50,8 @@ export default async function ListingPage({ params }: ListingPageProps) {
           <nav aria-label="Main navigation"><Link href="/explore">Explore</Link><Link href="/guides">Visitor guide</Link><Link href="/for-businesses">For businesses</Link></nav>
         </div>
       </header>
-      <section className="page-shell listing-detail">\n        <BusinessProfileTracker business={listing.slug} category={listing.categories?.slug ?? "uncategorized"} />
+      <section className="page-shell listing-detail">
+        <BusinessProfileTracker business={listing.slug} category={listing.categories?.slug ?? "uncategorized"} />
         <Link className="underlined-link" href="/explore">← Back to the directory</Link>
         <p className="eyebrow section-kicker">{listing.categories?.name ?? "LOCAL BUSINESS"}</p>
         <h1>{listing.name}</h1>
