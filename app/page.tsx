@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -66,6 +69,8 @@ function Mark({ light = false }: { light?: boolean }) {
 }
 
 export default function HomePage() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <>
       <header className="site-header">
@@ -81,16 +86,24 @@ export default function HomePage() {
           <Link className="header-cta" href="/explore">
             Start exploring <ArrowUpRight />
           </Link>
-          <details className="mobile-menu">
-            <summary aria-label="Open navigation"><span></span><span></span></summary>
-            <nav aria-label="Mobile navigation">
-              <Link href="/explore">Explore</Link>
-              <Link href="/explore?category=training">Training</Link>
-              <Link href="/guides">Visitor guide</Link>
-              <Link href="/eldoret-services">Nearby services</Link>
-              <Link href="/for-businesses">For businesses</Link>
+          <div className="mobile-menu">
+            <button
+              type="button"
+              aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-nav"
+              onClick={() => setIsMenuOpen((open) => !open)}
+            >
+              <span></span><span></span>
+            </button>
+            <nav id="mobile-nav" className={isMenuOpen ? "open" : "closed"} aria-label="Mobile navigation">
+              <Link href="/explore" onClick={() => setIsMenuOpen(false)}>Explore</Link>
+              <Link href="/explore?category=training" onClick={() => setIsMenuOpen(false)}>Training</Link>
+              <Link href="/guides" onClick={() => setIsMenuOpen(false)}>Visitor guide</Link>
+              <Link href="/eldoret-services" onClick={() => setIsMenuOpen(false)}>Nearby services</Link>
+              <Link href="/for-businesses" onClick={() => setIsMenuOpen(false)}>For businesses</Link>
             </nav>
-          </details>
+          </div>
         </div>
       </header>
 
@@ -217,11 +230,14 @@ export default function HomePage() {
             </div>
             <div className="local-photo-grid">
               <figure className="local-photo-card local-photo-wide">
-                <img
+                <Image
                   src="https://upload.wikimedia.org/wikipedia/commons/3/3c/KERIO_VIEW_POINT_ON_THE_KIEYO_ESCARPMENT_-_ITEN_KENYA.jpg"
                   alt="Wide view across the Kerio Valley from the Iten escarpment"
+                  width={800}
+                  height={600}
                   loading="lazy"
                   decoding="async"
+                  sizes="(max-width: 760px) 100vw, 65vw"
                 />
                 <figcaption>
                   <span><strong>Kerio Viewpoint</strong><small>The escarpment above the Kerio Valley</small></span>
@@ -229,11 +245,14 @@ export default function HomePage() {
                 </figcaption>
               </figure>
               <figure className="local-photo-card">
-                <img
+                <Image
                   src="https://upload.wikimedia.org/wikipedia/commons/4/4d/A_section_of_cheploch_gorge.jpg"
                   alt="The narrow rocky channel of Cheploch Gorge on the River Kerio"
+                  width={800}
+                  height={600}
                   loading="lazy"
                   decoding="async"
+                  sizes="(max-width: 760px) 100vw, 35vw"
                 />
                 <figcaption>
                   <span><strong>Cheploch Gorge</strong><small>A wider-region excursion along the River Kerio</small></span>
