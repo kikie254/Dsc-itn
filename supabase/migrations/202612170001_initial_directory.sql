@@ -75,9 +75,15 @@ drop policy if exists "Public can read categories" on public.categories;
 create policy "Public can read categories" on public.categories
   for select to anon, authenticated using (true);
 
+alter table public.listings
+  drop constraint if exists listings_published_requires_verification;
+alter table public.listings
+  add constraint listings_published_requires_verification
+  check (status <> 'published' or is_verified);
+
 drop policy if exists "Public can read published listings" on public.listings;
 create policy "Public can read published listings" on public.listings
-  for select to anon, authenticated using (status = 'published');
+  for select to anon, authenticated using (status = 'published' and is_verified);
 
 -- Deliberately no public read policy for submissions and no public write policy
 -- for listings/categories. Manage submissions and listings in the Supabase
