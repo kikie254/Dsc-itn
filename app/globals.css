@@ -371,3 +371,165 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .listing-card > img, .listing-image-placeholder { height: 185px; }
   .listing-card-content { min-height: 190px; padding: 17px; }
 }
+
+
+/* Static directory discovery tools and OpenStreetMap orientation map */
+.directory-tools {
+  margin-top: 10px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.directory-tools-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.directory-tools-top h2,
+.directory-map-copy h2 {
+  margin: 13px 0 0;
+  color: var(--forest);
+  font-family: var(--serif);
+  font-size: clamp(27px, 3.4vw, 39px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+.filter-reset {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--forest);
+  font-size: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.filter-reset:disabled { opacity: .4; cursor: default; }
+.directory-filter-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 580px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.directory-filter-search svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: #7b837a;
+  stroke-width: 1.5;
+}
+.directory-filter-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--charcoal);
+  font: inherit;
+  font-size: 11px;
+}
+.category-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.category-filter {
+  padding: 9px 13px;
+  border: 1px solid #dcd9cf;
+  border-radius: 2px;
+  background: transparent;
+  color: #606a60;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.category-filter:hover,
+.category-filter.active {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: white;
+}
+.active-filter-description {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+.directory-map-section {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 35px;
+  align-items: center;
+  margin-top: 52px;
+  padding: 30px;
+  background: #eeece4;
+}
+.directory-map-copy h2 em { color: var(--ochre); }
+.directory-map-copy > p:not(.eyebrow) {
+  max-width: 340px;
+  margin: 16px 0 0;
+  color: #70766e;
+  font-size: 10px;
+  line-height: 1.9;
+}
+.directory-map-copy .underlined-link { margin-top: 19px; }
+.directory-map-frame {
+  position: relative;
+  min-width: 0;
+  height: 340px;
+  overflow: hidden;
+  border: 1px solid #d7d3c8;
+  background: #e5e7df;
+}
+.directory-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.map-attribution {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  padding: 4px 6px;
+  background: rgba(255,255,255,.92);
+  color: #566057;
+  font-size: 8px;
+}
+.map-attribution a { text-decoration: underline; }
+.filter-clear-link {
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+@media (max-width: 760px) {
+  .directory-tools { padding: 20px; }
+  .directory-tools-top { align-items: flex-start; }
+  .directory-tools-top h2 { font-size: 29px; }
+  .directory-map-section {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 35px;
+    padding: 20px;
+  }
+  .directory-map-frame { height: 300px; }
+}
+@media (max-width: 460px) {
+  .directory-tools { padding: 16px; }
+  .directory-tools-top { gap: 10px; }
+  .filter-reset { padding: 8px; font-size: 8px; white-space: nowrap; }
+  .category-filter-list { gap: 6px; }
+  .category-filter { padding: 8px 10px; font-size: 8px; }
+  .directory-map-section { padding: 15px; }
+  .directory-map-frame { height: 260px; }
+}
