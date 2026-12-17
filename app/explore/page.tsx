@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getPublishedListings } from "../lib/directory";
+import { getPublishedListings } from "@/lib/directory";
 
 export const metadata: Metadata = {
   title: "Explore Iten",
-  description: "Explore accommodation, training, food, essential services and experiences in Iten, Kenya."
+  description: "Explore verified accommodation, training, food, essential services and experiences in Iten, Kenya."
 };
 
 const categories = [
@@ -24,13 +24,17 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
   const query = params.q?.trim() ?? "";
   const selectedCategory = params.category ?? "";
   const normalizedQuery = query.toLocaleLowerCase();
-  const selected = categories.find((item) => item.slug === selectedCategory);
-  const filtered = categories.filter((item) => {
+  const listings = await getPublishedListings();
+  const filteredCategories = categories.filter((item) => {
     const categoryMatch = !selectedCategory || item.slug === selectedCategory;
     const queryMatch = !normalizedQuery || `${item.title} ${item.description} ${item.keywords}`.toLocaleLowerCase().includes(normalizedQuery);
     return categoryMatch && queryMatch;
   });
-  const listings = await getPublishedListings({ query, category: selectedCategory });
+  const filteredListings = listings.filter((item) => {
+    const categoryMatch = !selectedCategory || item.categories?.slug === selectedCategory;
+    const searchable = `${item.name} ${item.short_description} ${item.description} ${item.area ?? ""} ${item.address ?? ""}`.toLocaleLowerCase();
+    return categoryMatch && (!normalizedQuery || searchable.includes(normalizedQuery));
+  });
 
   return (
     <main className="subpage">
@@ -48,18 +52,19 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
           <label className="sr-only" htmlFor="directory-search">Search the directory</label>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
           <input id="directory-search" name="q" type="search" defaultValue={query} placeholder="Search places, services or categories..." />
+          {selectedCategory ? <input type="hidden" name="category" value={selectedCategory} /> : null}
           <button type="submit">Search</button>
         </form>
         {query ? <p className="search-context">Search results for <strong>“{query}”</strong>.</p> : null}
       </section>
       <section className="page-shell directory-section">
         <div className="directory-heading">
-          <div><p className="eyebrow section-kicker">BROWSE BY NEED</p><h2>{selected?.title ?? "What are you looking for?"}</h2></div>
+          <div><p className="eyebrow section-kicker">BROWSE BY NEED</p><h2>{selectedCategory ? categories.find((item) => item.slug === selectedCategory)?.title ?? "Explore categories" : "What are you looking for?"}</h2></div>
           <Link className="directory-count" href="/explore">VIEW ALL CATEGORIES ↗</Link>
         </div>
-        {filtered.length > 0 ? (
+        {filteredCategories.length > 0 ? (
           <div className="directory-grid">
-            {filtered.map((item, index) => (
+            {filteredCategories.map((item, index) => (
               <Link className="directory-card" href={`/explore?category=${item.slug}`} key={item.slug}>
                 <span className="directory-number">0{index + 1}</span>
                 <span className="directory-card-title">{item.title}</span>
@@ -69,39 +74,36 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
             ))}
           </div>
         ) : null}
-        <div className="published-listings">
-          <div className="directory-heading listing-heading">
-            <div><p className="eyebrow section-kicker">PUBLISHED LOCAL PROFILES</p><h2>{query || selected ? "Matching places" : "Places in Iten"}</h2></div>
-            {listings ? <span className="directory-count">{listings.length} {listings.length === 1 ? "LISTING" : "LISTINGS"}</span> : null}
-          </div>
-          {listings === null ? (
-            <div className="directory-note"><span className="note-mark">i</span><div><strong>The live directory is not connected yet.</strong><p>Published business profiles will appear here once the directory database is configured.</p></div></div>
-          ) : listings.length > 0 ? (
-            <div className="listing-grid">
-              {listings.map((listing) => (
-                <article className="listing-card" key={listing.id}>
-                  {listing.cover_image_url ? <img src={listing.cover_image_url} alt="" loading="lazy" /> : <div className="listing-placeholder" aria-hidden="true">DISCOVER ITEN</div>}
-                  <div className="listing-card-body">
-                    <p className="listing-category">{listing.categories?.name ?? "Local listing"}{listing.is_verified ? <span> · VERIFIED</span> : null}</p>
-                    <h3>{listing.name}</h3>
-                    {listing.short_description ? <p>{listing.short_description}</p> : null}
-                    {listing.area || listing.address ? <p className="listing-location">{listing.area ?? listing.address}</p> : null}
-                    <div className="listing-actions">
-                      {listing.whatsapp ? <a href={`https://wa.me/${listing.whatsapp.replace(/[^0-9]/g, "")}`} target="_blank" rel="noreferrer">WhatsApp ↗</a> : null}
-                      {listing.website ? <a href={listing.website} target="_blank" rel="noreferrer">Website ↗</a> : null}
-                      {listing.phone ? <a href={`tel:${listing.phone}`}>Call ↗</a> : null}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="empty-state"><strong>No published listings yet.</strong><p>We are gathering and checking local business information. We will not fill this directory with invented profiles or ratings.</p><Link className="underlined-link" href="/for-businesses">Learn about being listed <span>→</span></Link></div>
-          )}
+
+        <div className="directory-heading listing-results-heading">
+          <div><p className="eyebrow section-kicker">LOCAL PROFILES</p><h2>{filteredListings.length ? `${filteredListings.length} places to discover` : "Verified places will appear here"}</h2></div>
+          <span className="directory-count">PUBLISHED PROFILES ONLY</span>
         </div>
+        {filteredListings.length > 0 ? (
+          <div className="listing-grid">
+            {filteredListings.map((listing) => (
+              <article className="listing-card" key={listing.id}>
+                {listing.cover_image_url ? <img src={listing.cover_image_url} alt="" loading="lazy" /> : <div className="listing-image-placeholder" aria-hidden="true">ITEN</div>}
+                <div className="listing-card-content">
+                  <div className="listing-card-meta"><span>{listing.categories?.name ?? "Local business"}</span>{listing.is_verified ? <span className="verified-label">Information checked</span> : null}</div>
+                  <h3><Link href={`/explore/${listing.slug}`}>{listing.name}</Link></h3>
+                  <p>{listing.short_description}</p>
+                  {listing.area || listing.address ? <span className="listing-location">{listing.area ?? listing.address}</span> : null}
+                  <Link className="underlined-link" href={`/explore/${listing.slug}`}>View details <span>→</span></Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="empty-state listing-empty-state">
+            <strong>{query ? "No published profiles match that search." : "We’re checking local business information."}</strong>
+            <p>Only profiles that have been reviewed and published will appear here. We will not fill the directory with invented businesses, ratings or contact details.</p>
+            {query ? <Link className="underlined-link" href={selectedCategory ? `/explore?category=${selectedCategory}` : "/explore"}>Clear search <span>→</span></Link> : null}
+          </div>
+        )}
         <div className="directory-note">
           <span className="note-mark">i</span>
-          <div><strong>Accuracy comes before volume.</strong><p>Profiles are published only after their details have been checked. Contact businesses directly to confirm availability, prices and opening hours before travelling.</p></div>
+          <div><strong>Accuracy comes before volume.</strong><p>Business details are checked before publication. If something is out of date, it should be corrected rather than left online.</p></div>
         </div>
         <Link className="underlined-link" href="/">Back to the homepage <span>→</span></Link>
       </section>
