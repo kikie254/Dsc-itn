@@ -7,7 +7,21 @@ export const metadata: Metadata = {
     "Find selected Eldoret-based healthcare, physiotherapy, currency exchange, laundry, transport and courier providers useful to visitors staying in Iten."
 };
 
-type RegionalProvider = {\n  category: string;\n  name: string;\n  location: string;\n  phone: string;\n  email?: string;\n  whatsapp?: string;\n  website?: string;\n  summary: string;\n  source: string;\n  sourceUrl: string;\n  mapUrl: string;\n};\n\nconst providers: RegionalProvider[] = [
+type RegionalProvider = {
+  category: string;
+  name: string;
+  location: string;
+  phone: string;
+  email?: string;
+  whatsapp?: string;
+  website?: string;
+  summary: string;
+  source: string;
+  sourceUrl: string;
+  mapUrl: string;
+};
+
+const providers: RegionalProvider[] = [
   {
     category: "Physiotherapy & sports recovery",
     name: "Nova Physiotherapy & Sports Centre",
