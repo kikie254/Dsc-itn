@@ -629,3 +629,70 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .local-option { min-height: 0; }
   .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+ 
+/* Mobile readability pass: visitor-services page */
+@media (max-width: 600px) {
+  .eldoret-hero { padding-top: 58px; padding-bottom: 38px; }
+  .eldoret-hero .eyebrow,
+  .eldoret-directory .eyebrow { font-size: 11px; line-height: 1.55; letter-spacing: .13em; }
+  .eldoret-hero .subpage-lead {
+    max-width: 36rem;
+    font-size: 16px;
+    line-height: 1.85;
+    color: #555e55;
+  }
+  .eldoret-intro-note {
+    margin-top: 25px;
+    padding: 19px 18px;
+  }
+  .eldoret-intro-note strong { font-size: 15px; line-height: 1.55; }
+  .eldoret-intro-note p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #535c53;
+  }
+  .eldoret-section-heading {
+    display: block;
+    margin: 30px 0 24px;
+  }
+  .eldoret-section-heading h2 { font-size: clamp(36px, 10vw, 44px); line-height: 1.12; }
+  .eldoret-section-heading .section-aside {
+    max-width: 36rem;
+    margin: 16px 0 0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #555e55;
+  }
+  .local-option { padding: 20px; gap: 2px; }
+  .local-option .eyebrow { font-size: 11px; }
+  .local-option h3 { font-size: 25px; line-height: 1.25; }
+  .local-option > p:not(.eyebrow) { font-size: 14px; line-height: 1.75; color: #555e55; }
+  .local-option > a { font-size: 14px; line-height: 1.6; padding-top: 10px; }
+  .eldoret-provider { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 28px 0; }
+  .eldoret-provider-number { font-size: 13px; }
+  .eldoret-provider-main .eyebrow { font-size: 10px; }
+  .eldoret-provider-main h2 { font-size: clamp(25px, 7vw, 31px); line-height: 1.2; }
+  .eldoret-provider-main > p:not(.eyebrow) {
+    font-size: 15px;
+    line-height: 1.85;
+    color: #555e55;
+  }
+  .eldoret-provider-facts { gap: 16px; margin-top: 22px; }
+  .eldoret-provider-facts > div { gap: 7px; }
+  .eldoret-provider-facts span { font-size: 10px; letter-spacing: .1em; }
+  .eldoret-provider-facts strong { font-size: 14px; line-height: 1.6; }
+  .eldoret-provider-actions { gap: 16px 20px; margin-top: 22px; }
+  .eldoret-provider-actions a { font-size: 13px; line-height: 1.6; }
+  .eldoret-provider-actions .eldoret-source-link { color: #626a61; }
+  .eldoret-disclaimer { margin-top: 36px; }
+  .eldoret-disclaimer strong { font-size: 14px; line-height: 1.6; }
+  .eldoret-disclaimer p { font-size: 14px; line-height: 1.8; color: #555e55; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .eldoret-hero .subpage-lead { font-size: 16px; line-height: 1.85; }
+  .eldoret-intro-note p, .eldoret-provider-main > p:not(.eyebrow) { font-size: 14px; }
+  .eldoret-section-heading .section-aside { font-size: 14px; }
+  .eldoret-provider-facts strong { font-size: 13px; }
+  .eldoret-provider-actions a { font-size: 12px; }
+}
