@@ -1,10 +1,29 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
+const pageTitle = "Specialist and visitor services near Iten";
+const pageDescription =
+  "Find services in Iten first, plus selected Eldoret options for foreign exchange, specialist healthcare, medical imaging and transport.";
+
 export const metadata: Metadata = {
-  title: "Specialist and visitor services near Iten",
-  description:
-    "A practical guide to local Iten services and selected Eldoret-based specialist, foreign exchange and transport options for international visitors."
+  title: pageTitle,
+  description: pageDescription,
+  alternates: {
+    canonical: "/eldoret-services"
+  },
+  openGraph: {
+    title: pageTitle,
+    description: pageDescription,
+    url: "/eldoret-services",
+    siteName: "Discover Iten",
+    locale: "en_KE",
+    type: "website"
+  },
+  twitter: {
+    card: "summary",
+    title: pageTitle,
+    description: pageDescription
+  }
 };
 
 type Provider = {
