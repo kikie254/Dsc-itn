@@ -33,7 +33,7 @@ export default async function ListingPage({ params }: ListingPageProps) {
   };
   const websiteUrl = externalUrl(listing.website);
   const instagramUrl = externalUrl(listing.instagram);
-  const whatsappNumber = listing.whatsapp?.replace(/\\D/g, "") ?? "";
+  const whatsappNumber = listing.whatsapp?.replace(/\D/g, "") ?? "";
   const mapUrl = listing.latitude !== null && listing.longitude !== null
     ? `https://www.google.com/maps/search/?api=1&query=${listing.latitude},${listing.longitude}`
     : listing.address
