@@ -1,16 +1,6 @@
 # Discover Iten launch checklist
 
-This project must not be treated as a live directory until the checks below are complete.
-
-## Platform setup
-
-- [ ] Create a Supabase project in the owner's account.
-- [ ] Copy the project URL and anon key into Vercel Preview and Production environment variables.
-- [ ] Apply `supabase/migrations/202612170001_initial_directory.sql`.
-- [ ] Confirm Row Level Security is enabled on every public table.
-- [ ] Confirm the anon role can read categories and published listings only.
-- [ ] Confirm the anon role cannot read submissions or create/update listings.
-- [ ] Add an authenticated admin workflow before accepting public business submissions.
+Do not treat the directory as a live local guide until the checks below are complete.
 
 ## Data quality
 
@@ -20,23 +10,25 @@ This project must not be treated as a live directory until the checks below are 
 - [ ] Confirm the business is operating; record the date and source of verification.
 - [ ] Do not publish ratings, reviews, opening hours or prices unless sourced and dated.
 - [ ] Get explicit consent before publishing personal mobile numbers.
+- [ ] Check every external link and map destination on a mobile device.
+- [ ] Keep unknown information blank rather than guessing.
 
 ## Visitor trust and legal
 
-- [ ] Replace the pre-launch privacy placeholder with a policy matching actual data practices.
+- [ ] Replace the pre-launch privacy placeholder before adding forms, analytics or other personal-data collection.
 - [ ] Publish a real support/contact channel and response expectations.
 - [ ] Add terms for listings, corrections, removals and sponsored placements.
 - [ ] Decide who owns the directory data, domain, hosting and business relationships.
-- [ ] Add cookie/analytics consent only if tracking that requires consent is enabled.
+- [ ] Disclose paid placements clearly; never sell a verification badge or imply payment equals verification.
 
 ## Release
 
 - [ ] Configure the production domain and HTTPS.
 - [ ] Run lint, typecheck and production build.
 - [ ] Test on a small mobile screen and a slow connection.
-- [ ] Test search, category filters, listing links, map coordinates and contact actions.
+- [ ] Test search, category filters, listing links and map directions.
 - [ ] Check keyboard navigation, contrast, labels and screen-reader semantics.
-- [ ] Test 404, empty directory and database-unavailable states.
+- [ ] Test 404 and empty-directory states.
 - [ ] Verify sitemap, robots.txt, metadata and social sharing preview.
 - [ ] Publish only after the first batch of listings has been checked.
 
