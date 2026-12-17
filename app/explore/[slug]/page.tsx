@@ -11,8 +11,8 @@ type ListingPageProps = {
 
 export async function generateMetadata({ params }: ListingPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const listing = await getPublishedListing(slug);
-  if (!listing) return { title: "Listing not found" };
+  const listing = getPublishedListing(slug);
+  if (!listing) return { title: "Not Found" };
   const description = listing.short_description || `Discover ${listing.name} in Iten, Kenya.`;
   return {
     title: listing.name,
@@ -20,8 +20,6 @@ export async function generateMetadata({ params }: ListingPageProps): Promise<Me
     openGraph: {
       title: listing.name,
       description,
-      type: "website",
-      url: new URL(`/explore/${listing.slug}`, SITE_URL).toString(),
       images: listing.cover_image_url ? [{ url: listing.cover_image_url }] : []
     }
   };
@@ -29,7 +27,7 @@ export async function generateMetadata({ params }: ListingPageProps): Promise<Me
 
 export default async function ListingPage({ params }: ListingPageProps) {
   const { slug } = await params;
-  const listing = await getPublishedListing(slug);
+  const listing = getPublishedListing(slug);
   if (!listing) notFound();
 
   const externalUrl = (value: string | null) => {
@@ -43,7 +41,14 @@ export default async function ListingPage({ params }: ListingPageProps) {
   };
   const websiteUrl = externalUrl(listing.website);
   const instagramUrl = externalUrl(listing.instagram);
+  const phoneNumber = listing.phone?.replace(/\s+/g, "") ?? "";
   const whatsappNumber = listing.whatsapp?.replace(/\D/g, "") ?? "";
+  const mapUrl = listing.latitude !== null && listing.longitude !== null
+    ? `https://www.google.com/maps/search/?api=1&query=${listing.latitude},${listing.longitude}`
+    : listing.address
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.address + ", Iten, Kenya")}`
+      : null;
+
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -71,11 +76,7 @@ export default async function ListingPage({ params }: ListingPageProps) {
       }
     } : {})
   };
-  const localBusinessJsonLd = JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c");\n  const mapUrl = listing.latitude !== null && listing.longitude !== null
-    ? `https://www.google.com/maps/search/?api=1&query=${listing.latitude},${listing.longitude}`
-    : listing.address
-      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(listing.address + ", Iten, Kenya")}`
-      : null;
+  const localBusinessJsonLd = JSON.stringify(localBusinessSchema).replace(/</g, "\\u003c");
 
   return (
     <main className="subpage">
@@ -104,6 +105,7 @@ export default async function ListingPage({ params }: ListingPageProps) {
           {mapUrl ? <div><span>MAP</span><strong><a href={mapUrl} target="_blank" rel="noreferrer">Open directions ↗</a></strong></div> : null}
         </div>
         <p className="listing-detail-disclaimer">Details are provided for visitor convenience. Contact the business directly to confirm current services, availability, prices and opening hours before travelling.</p>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: localBusinessJsonLd }} />
       </section>
       <footer className="simple-footer"><div className="page-shell"><span>© {new Date().getFullYear()} Discover Iten</span><span>ITEN, KENYA</span></div></footer>
     </main>
