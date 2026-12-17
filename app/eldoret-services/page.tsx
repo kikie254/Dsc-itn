@@ -110,20 +110,7 @@ const providers: Provider[] = [
     source: "Hospital radiology page",
     sourceUrl: "https://www.eldorethospital.com/radiology.html",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Eldoret+Hospital+Makasembo+Road+Eldoret"
-  },
-  {
-    category: "Airport transfers & car hire · Eldoret",
-    name: "Eliners Tours & Car Hire",
-    location: "Mini Market Building, Office 04, Eldoret Eastleigh, Kenya",
-    phone: "+254 714 392 633",
-    website: "https://www.elinerstourscarhire.com/",
-    summary:
-      "Advertises airport transfers, self-drive and chauffeur-driven car hire, including routes to Iten. Treat this as an additional transport provider to compare with Iten-based operators. Confirm pickup point, vehicle, fare and availability directly.",
-    source: "Provider website",
-    sourceUrl: "https://www.elinerstourscarhire.com/contact-us",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Eliners+Tours+%26+Car+Hire+Mini+Market+Building+Eldoret"
-  }
-];
+  }];
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
