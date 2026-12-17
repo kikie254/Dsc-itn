@@ -27,6 +27,6 @@ export const listings: DirectoryListing[] = [
     cover_image_url: null,
     is_verified: true,
     verified_at: "2026-12-17",
-    categories: { name: "Tours & travel", slug: "tours-travel" }
+    category: { name: "Tours & travel", slug: "tours-travel" }
   }
 ];
