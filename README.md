@@ -1,21 +1,52 @@
 # Discover Iten
 
-A locally grounded discovery platform helping international visitors find accommodation, training, essential services and experiences in Iten, Kenya.
+Discover Iten is a visitor-first local discovery platform for Iten, Kenya. It is being designed to help international athletes, visitors and residents find accommodation, training options, food, essential services and local experiences.
 
-## Product direction
+## Brand direction
 
-- Editorial, trustworthy visual identity inspired by Iten's highland landscape.
-- Mobile-first discovery for visitors.
-- Accurate, maintainable local business profiles.
-- Clear separation between visitor discovery and business onboarding.
+- **Name:** Discover Iten
+- **Tagline:** Find your place in Iten.
+- **Primary:** Deep forest `#19372D`
+- **Background:** Warm ivory `#F7F5EF`
+- **Accent:** Warm ochre `#C49B63`
+- **Typography:** DM Serif Display and Manrope
+- **Design approach:** Editorial layouts, restrained borders, real local information, minimal decoration and mobile-first usability.
 
-## Planned stack
+## Stack
 
 - Next.js App Router
+- React
 - TypeScript
-- CSS custom properties and handcrafted responsive styles
-- PostgreSQL integration in a later phase
+- Hand-authored CSS design system
+- PostgreSQL planned for the data-backed directory phase
 
-## Development
+## Run locally
 
-The initial repository scaffold is being established. See the project documentation as the implementation grows.
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Current implementation
+
+- Responsive homepage and navigation
+- Search entry point and category discovery
+- Directory category landing page
+- Business-owner information page
+- SEO metadata and favicon
+- Custom CSS tokens and responsive layouts
+
+## Important product integrity rule
+
+Do not publish invented businesses, addresses, opening hours, ratings, reviews or testimonials. Business listings must be collected and checked before publication. The current directory intentionally explains that verified listings are still being gathered.
+
+## Next milestones
+
+1. Add visitor guide and contact pages.
+2. Create a structured business data model and admin workflow.
+3. Add real, verified local business profiles.
+4. Add map locations and enquiry tracking.
+5. Add privacy, consent and data-retention controls before collecting personal information.
+6. Add business subscriptions only after proving that the platform generates useful enquiries.
