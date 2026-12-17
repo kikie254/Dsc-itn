@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 const pageTitle = "Specialist and visitor services near Iten";
 const pageDescription =
-  "Find services in Iten first, plus selected Eldoret options for foreign exchange, specialist healthcare, medical imaging and transport.";
+  "Find services in Iten first, plus selected Eldoret options for foreign exchange, specialist healthcare and medical imaging.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -157,7 +157,7 @@ export default function EldoretServicesPage() {
         <div className="eldoret-intro-note">
           <strong>This is not a list of everything missing in Iten.</strong>
           <p>
-            Research found local sports massage and recovery, hospital care and courier
+            Research found sports massage and recovery, hospital care and courier
             access in Iten. The Eldoret listings are additional or specialist
             options, not claims that these services do not exist locally. The
             clearest service gaps identified are access to a licensed forex bureau
