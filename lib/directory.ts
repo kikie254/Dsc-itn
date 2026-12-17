@@ -25,7 +25,7 @@ export type DirectoryListing = {
   cover_image_url: string | null;
   is_verified: boolean;
   verified_at: string | null;
-  categories: DirectoryCategory;
+  category: DirectoryCategory;
 };
 
 export const categories: Array<DirectoryCategory & { description: string; keywords: string }> = [
