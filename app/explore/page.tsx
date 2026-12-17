@@ -30,6 +30,7 @@ export default async function ExplorePage({ searchParams }: ExplorePageProps) {
           <nav aria-label="Main navigation">
             <Link href="/">Home</Link>
             <Link href="/guides">Visitor guide</Link>
+            <Link href="/eldoret-services">Nearby services</Link>
             <Link href="/for-businesses">For businesses</Link>
           </nav>
         </div>

@@ -50,6 +50,7 @@ export default function GuidesPage() {
           </article>
         ))}
         <div className="directory-note"><span className="note-mark">i</span><div><strong>Local details are being verified.</strong><p>This guide is an initial planning resource, not a substitute for current transport, medical or official travel advice. Confirm time-sensitive details with the relevant provider.</p></div></div>
+        <p className="guide-regional-note">Need a specialist service beyond Iten? <Link href="/eldoret-services">See selected Eldoret providers <span>→</span></Link></p>
         <Link className="underlined-link" href="/explore">Explore local categories <span>→</span></Link>
       </section>
       <footer className="simple-footer"><div className="page-shell"><span>© {new Date().getFullYear()} Discover Iten</span><span>ITEN, KENYA</span></div></footer>

@@ -28,6 +28,13 @@ const categories = [
     description: "Discover local experiences, viewpoints and places beyond the track.",
     href: "/explore?category=experiences",
     className: "category-explore"
+  },
+  {
+    number: "05",
+    title: "Nearby services",
+    description: "Find selected specialist and visitor services in Eldoret when you need to go further.",
+    href: "/eldoret-services",
+    className: "category-services"
   }
 ];
 
@@ -67,6 +74,7 @@ export default function HomePage() {
             <Link href="/explore">Explore</Link>
             <Link href="/explore?category=training">Training</Link>
             <Link href="/guides">Visitor guide</Link>
+            <Link href="/eldoret-services">Nearby services</Link>
             <Link href="/for-businesses">For businesses</Link>
           </nav>
           <Link className="header-cta" href="/explore">
@@ -78,6 +86,7 @@ export default function HomePage() {
               <Link href="/explore">Explore</Link>
               <Link href="/explore?category=training">Training</Link>
               <Link href="/guides">Visitor guide</Link>
+              <Link href="/eldoret-services">Nearby services</Link>
               <Link href="/for-businesses">For businesses</Link>
             </nav>
           </details>
@@ -226,7 +235,7 @@ export default function HomePage() {
             <Mark light />
             <p>A thoughtful local guide to living, training and experiencing Iten, Kenya.</p>
           </div>
-          <div className="footer-column"><span>DISCOVER</span><Link href="/explore">Explore Iten</Link><Link href="/guides">Visitor guide</Link><Link href="/explore?category=training">Training</Link></div>
+          <div className="footer-column"><span>DISCOVER</span><Link href="/explore">Explore Iten</Link><Link href="/guides">Visitor guide</Link><Link href="/eldoret-services">Nearby services</Link><Link href="/explore?category=training">Training</Link></div>
           <div className="footer-column"><span>PARTNER</span><Link href="/for-businesses">For businesses</Link><Link href="/for-businesses#how-it-works">How it works</Link></div>
           <div className="footer-column"><span>THE DETAILS</span><Link href="/about">About us</Link><Link href="/contact">Contact</Link><Link href="/privacy">Privacy</Link></div>
         </div>
